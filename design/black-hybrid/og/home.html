@@ -20,12 +20,17 @@ p{margin-top:30px;font-size:25px;line-height:1.4;color:#a5aaae;max-width:600px}
 p b{color:#e7e9ea;font-weight:500}
 .foot{margin-top:auto;padding-top:22px;border-top:1px solid #2f3336;display:flex;justify-content:space-between;font:400 16px/1 "Geist Mono",monospace;color:#71767b}
 .foot span:last-child{color:#e7e9ea}
-.ph{position:relative;align-self:stretch;border:1px solid #2f3336;overflow:hidden}
-.ph{background:radial-gradient(90% 70% at 50% 45%,#121a2e 0,#050505 70%);display:grid;place-items:center}
-.ph svg{width:230px}
-.ph .lbl{position:absolute;left:28px;right:28px;bottom:54px;display:flex;justify-content:space-between;font:400 14px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#71767b}
-.ph .lbl b{font-weight:400;color:#e7e9ea}
-.ph .lbl b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#00ba7c;box-shadow:0 0 10px #00ba7c;margin-right:9px;vertical-align:1px}
+.ph{position:relative;align-self:stretch;border:1px solid #2f3336;display:flex;flex-direction:column;padding:56px 28px 28px}
+.ph h3{font:400 13px/1 "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#71767b;padding:0 0 16px}
+.row{display:flex;align-items:center;gap:14px;padding:16px 0;border-top:1px solid #16181c}
+.row img{width:44px;height:44px;border-radius:22%;object-fit:cover;flex:none}
+.row b{flex:1;display:flex;flex-direction:column;gap:5px;font:500 18px/1.1 Geist,sans-serif;color:#e7e9ea}
+.row small{font:400 12px/1 "Geist Mono",monospace;letter-spacing:.06em;color:#71767b}
+.row i{font:400 12px/1 "Geist Mono",monospace;font-style:normal;color:#a5aaae;display:flex;align-items:center;gap:7px}
+.row i::before{content:"";width:7px;height:7px;border-radius:50%;background:#00ba7c;box-shadow:0 0 8px #00ba7c}
+.xs{margin-top:auto;padding-top:18px;border-top:1px solid #2f3336;display:flex;align-items:baseline;gap:12px}
+.xs b{font:400 40px/1 Geist,sans-serif;color:#e7e9ea;letter-spacing:-.01em}
+.xs span{font:400 12px/1.35 "Geist Mono",monospace;color:#71767b}
 .tk{position:absolute;width:22px;height:22px;border:1.5px solid rgba(255,255,255,.8)}
 .t1{top:14px;left:14px;border-right:0;border-bottom:0}.t2{bottom:14px;right:14px;border-left:0;border-top:0}
 </style>
@@ -39,7 +44,13 @@ p b{color:#e7e9ea;font-weight:500}
     <p><b>CS student at Federico II.</b> Apps, websites and products, open-source tools and a soft spot for electronics.</p>
     <div class="foot"><span>@Kappaemmedev · Napoli</span><span>kappaemme.dev</span></div>
   </div>
-  <div class="ph"><svg viewBox="0 0 96 56" fill="none"><g stroke="#e7e9ea" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"><path d="M8 8v32M30 8 10 24l20 16"/><path d="M42 40V8l17 20L76 8v32"/></g><rect x="84" y="28" width="6" height="14" fill="#2474f7"/></svg><span class="lbl"><span>apps · sites · oss</span><b>shipping</b></span><span class="tk t1"></span><span class="tk t2"></span></div>
+  <div class="ph"><span class="tk t1"></span><span class="tk t2"></span>
+    <h3>Shipped</h3>
+    <div class="row"><img src="../../../images/metodo-zac-app-icon.jpg" alt=""><b>Metodo ZAC<small>iPhone app</small></b><i>App Store</i></div>
+    <div class="row"><img src="../shots/metodozac-site.jpg" alt="" style="object-position:30% 50%"><b>Metodo ZAC<small>Website</small></b><i>Live</i></div>
+    <div class="row"><img src="../../../images/vibedesk-icon.png" alt=""><b>VibeDesk<small>Web app</small></b><i>Live</i></div>
+    <div class="xs"><b>1.8M+</b><span>views on X<br>5 quote posts by Greg</span></div>
+  </div>
 </div>
 </body>
 </html>
