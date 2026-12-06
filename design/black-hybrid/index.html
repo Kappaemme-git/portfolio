@@ -176,10 +176,13 @@ a.cell:hover .ar{transform:translate(2px,-2px);color:var(--text)}
 .contact h3{font:500 clamp(30px,3.8vw,52px)/1.08 var(--sans);letter-spacing:.06em;text-transform:uppercase}
 .contact .lede{font-size:16px}
 .links{border-top:1px solid var(--line-soft)}
-.links a{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line-soft);font-size:15px;transition:padding .2s}
-.links a span{font:400 12px/1.7 var(--mono);color:var(--dim)}
+.links a{display:grid;grid-template-columns:40px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line-soft);font-size:15px;transition:padding .25s}
+.links .ico{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);color:var(--text);transition:background .25s,color .25s,border-color .25s}
+.links .ico svg{width:18px;height:18px}
+.links a .v{font:400 12px/1.7 var(--mono);color:var(--dim);transition:color .2s}
 .links a:hover{padding-left:8px}
-.links a:hover span{color:var(--text)}
+.links a:hover .ico{background:var(--text);color:#000;border-color:var(--text)}
+.links a:hover .v{color:var(--text)}
 .legal{grid-column:1/-1;display:flex;justify-content:space-between;margin-top:48px;font:400 11px/1 var(--mono);color:var(--faint)}
 
 /* section line draw + typed labels */
@@ -246,6 +249,7 @@ a.cell:hover .ar{transform:translate(2px,-2px);color:var(--text)}
   .contact{padding:72px 0 32px}
   .contact .wrap{grid-template-columns:1fr;gap:28px}
   .legal{flex-direction:column;gap:10px}
+  .links a .v{font-size:11px;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.portrait .frame{opacity:1;transform:none}.rv{opacity:1;transform:none}}
 </style>
@@ -460,10 +464,10 @@ a.cell:hover .ar{transform:translate(2px,-2px);color:var(--text)}
       <p class="lede">Open to collaborations, freelance work, or a good conversation about shipping.</p>
     </div>
     <nav class="links">
-      <a href="mailto:misterokappa12@gmail.com">Email <span>misterokappa12@gmail.com ↗</span></a>
-      <a href="https://x.com/Kappaemmedev" target="_blank" rel="noopener">X <span>@Kappaemmedev ↗</span></a>
-      <a href="https://github.com/Kappaemme-git" target="_blank" rel="noopener">GitHub <span>Kappaemme-git ↗</span></a>
-      <a href="../../coffee/">Buy me a coffee <span>support the next build →</span></a>
+      <a href="mailto:misterokappa12@gmail.com"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="m21.5 7-8.47 5.4a2 2 0 0 1-2.06 0L2.5 7"/></svg></span>Email <span class="v">misterokappa12@gmail.com ↗</span></a>
+      <a href="https://x.com/Kappaemmedev" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span>X <span class="v">@Kappaemmedev ↗</span></a>
+      <a href="https://github.com/Kappaemme-git" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></span>GitHub <span class="v">Kappaemme-git ↗</span></a>
+      <a href="../../coffee/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 2.5c-.8.9.8 1.8 0 3.2M12 2.5c-.8.9.8 1.8 0 3.2"/></svg></span>Buy me a coffee <span class="v">support the next build →</span></a>
     </nav>
     <div class="legal"><span>© 2026 Francesco Mistero</span><span>one commit at a time ▍</span></div>
   </div>
