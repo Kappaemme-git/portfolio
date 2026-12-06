@@ -1,8 +1,10 @@
 {
   "redirects": [
     { "source": "/skills", "destination": "/#skills", "permanent": true },
+    { "source": "/skills/", "destination": "/#skills", "permanent": true },
     { "source": "/skills/:path*", "destination": "/#skills", "permanent": true },
     { "source": "/grok-bot", "destination": "/#bots", "permanent": true },
+    { "source": "/grok-bot/", "destination": "/#bots", "permanent": true },
     { "source": "/grok-bot/:path*", "destination": "/#bots", "permanent": true }
   ]
 }
