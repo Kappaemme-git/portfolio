@@ -93,25 +93,34 @@ a.cell:hover{background:var(--raise)}
 a.cell:hover .ar{transform:translate(2px,-2px);color:var(--text)}
 
 /* work */
-.work{grid-template-columns:1fr 1fr}
-.work .cell{display:flex;flex-direction:column}
-.shot{aspect-ratio:16/9;overflow:hidden;background:#0b0b0b}
-.shot img{width:100%;height:100%;object-fit:cover;filter:saturate(.9);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .4s}
-a.cell:hover .shot img{transform:scale(1.035);filter:saturate(1)}
-.shot.icon{display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#13204a 0,#070b19 70%)}
-.shot.icon img{width:30%;height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 30px 60px rgba(0,0,0,.55)}
-.shot.square img{object-position:50% 38%}
-.meta{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:20px 22px 22px}
-.meta .n{font-weight:500;font-size:16px;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
-.meta .n small{font:400 10.5px/1 var(--mono);color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
-.meta .d{grid-column:1/-1;color:var(--dim);font-size:14px;line-height:1.45}
-.meta .s{font:400 11.5px/1.6 var(--mono);color:var(--dim);display:flex;gap:14px;align-items:center}
-.work .feature{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr}
-.work .feature .shot{aspect-ratio:auto;min-height:340px}
-.work .feature .meta{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:12px;padding:32px}
-.work .feature .meta .s{order:3;margin-top:6px}
-.work .feature .meta .n{font-size:24px;font-weight:500;letter-spacing:-.01em}
-.work .feature .meta .d{font-size:15px;max-width:340px}
+/* work — list + live preview */
+.work{display:grid;grid-template-columns:1fr minmax(0,1.05fr);gap:40px;align-items:start}
+.plist{border-top:1px solid var(--line-soft)}
+.prow{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:22px 4px 22px 18px;border-bottom:1px solid var(--line-soft);color:var(--dim);transition:color .3s,padding .35s cubic-bezier(.2,.7,.2,1)}
+.prow::before{content:"";position:absolute;left:0;top:24px;width:2px;height:20px;background:var(--blue);transform:scaleY(0);transform-origin:top;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.prow.on{color:var(--text);padding-left:26px}
+.prow.on::before{transform:scaleY(1);animation:blink 1.05s steps(1) .3s infinite}
+.prow .n{display:flex;align-items:baseline;gap:12px;font-size:21px;font-weight:500;letter-spacing:-.01em}
+.prow .n small{font:400 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.prow .d{grid-column:1;font-size:14px;color:var(--dim);line-height:1.45;max-height:0;opacity:0;overflow:hidden;transition:max-height .4s ease,opacity .3s ease}
+.prow.on .d{max-height:60px;opacity:1}
+.prow .s{grid-row:1/3;grid-column:2;align-self:center;display:flex;gap:14px;align-items:center;font:400 11.5px/1 var(--mono);color:var(--dim)}
+.prow .ar{transition:transform .25s,color .25s}
+.prow.on .ar{transform:translate(3px,-3px);color:var(--text)}
+.prow .th{display:none}
+.preview{position:sticky;top:96px}
+.pv{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line-soft);background:#050505}
+.pv figure{position:absolute;inset:0;opacity:0;clip-path:inset(0 0 100% 0);transform:scale(1.06);transition:opacity .5s ease,clip-path .7s cubic-bezier(.7,0,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.pv figure.on{opacity:1;clip-path:inset(0 0 0 0);transform:none}
+.pv img{width:100%;height:100%;object-fit:cover}
+.pv .icon{display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#13204a 0,#070b19 70%)}
+.pv .icon img{width:30%;height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.pv .sq img{object-position:50% 38%}
+.pv::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.35))}
+.pv .tick{position:absolute;z-index:2;width:16px;height:16px;border:1px solid rgba(255,255,255,.7)}
+.pv .t1{top:12px;left:12px;border-right:0;border-bottom:0}.pv .t2{bottom:12px;right:12px;border-left:0;border-top:0}
+.pcap{display:flex;justify-content:space-between;margin-top:12px;font:400 11px/1 var(--mono);color:var(--dim)}
+.pcap #pvUrl{color:var(--text)}
 
 /* on x — stat band */
 .xline{font-size:clamp(22px,2.4vw,30px);line-height:1.3;letter-spacing:-.01em;max-width:760px}
@@ -173,6 +182,15 @@ a.cell:hover .shot img{transform:scale(1.035);filter:saturate(1)}
 .links a:hover span{color:var(--text)}
 .legal{grid-column:1/-1;display:flex;justify-content:space-between;margin-top:48px;font:400 11px/1 var(--mono);color:var(--faint)}
 
+/* section line draw + typed labels */
+.sec{position:relative}
+.sec::before{content:"";position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(231,233,234,.55) 30%,rgba(36,116,247,.8) 50%,rgba(231,233,234,.55) 70%,transparent);transform:scaleX(0);opacity:0}
+.sec.lit::before{animation:sweep 1.8s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes sweep{0%{transform:scaleX(0);opacity:1}65%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.sec-l h2 .tc{display:inline-block;width:2px;height:.95em;margin-left:6px;background:var(--blue);vertical-align:-.1em;animation:blink 1.05s steps(1) infinite}
+.sec-l h2.done .tc{opacity:0;animation:none;transition:opacity .4s 1.5s}
+.portrait{will-change:transform}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
 .rv.in{opacity:1;transform:none}
@@ -205,17 +223,18 @@ a.cell:hover .shot img{transform:scale(1.035);filter:saturate(1)}
   .ctas{flex-direction:column}
   .btn{justify-content:center}
   .sec{padding:64px 0}
-  .work,.skills,.bots,.log{grid-template-columns:1fr}
-  .work .feature{grid-template-columns:1fr}
-  .work .feature .shot{min-height:0;aspect-ratio:16/10}
-  .work .feature .meta{padding:20px 22px 22px}
-  .work .feature .meta .n{font-size:18px}
-  .work .cell:not(.feature){display:grid;grid-template-columns:104px 1fr;align-items:center}
-  .work .cell:not(.feature) .shot{aspect-ratio:auto;width:104px;height:104px}
-  .work .cell:not(.feature) .meta{padding:14px 16px;grid-template-columns:1fr auto}
-  .work .cell:not(.feature) .meta .s .live{font-size:0;gap:0}
-  .work .cell:not(.feature) .meta .d{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .work .cell:not(.feature) .meta .s > span:not(.ar):not(.live){display:none}
+  .skills,.bots,.log{grid-template-columns:1fr}
+  .work{grid-template-columns:1fr;gap:0}
+  .preview{display:none}
+  .prow{grid-template-columns:72px 1fr auto;padding:14px 0;gap:4px 14px;color:var(--text)}
+  .prow::before{display:none}
+  .prow.on{padding-left:0}
+  .prow .th{display:block;grid-row:1/3;width:72px;height:72px;overflow:hidden;border:1px solid var(--line-soft);background:radial-gradient(120% 90% at 50% 40%,#13204a 0,#070b19 70%)}
+  .prow .th img{width:100%;height:100%;object-fit:cover}
+  .prow .n{grid-column:2;font-size:17px;flex-wrap:wrap;gap:4px 10px}
+  .prow .d{grid-column:2;max-height:none;opacity:1;font-size:13px}
+  .prow .s{grid-column:3}
+  .prow .s .live{font-size:0;gap:0}
   .stats .cell{padding:18px 14px}
   .stats dd{font-size:26px}
   .posts{grid-template-columns:1fr}
@@ -271,7 +290,7 @@ a.cell:hover .shot img{transform:scale(1.035);filter:saturate(1)}
     </div>
     <figure class="portrait">
       <div class="frame"><img src="../../images/me.jpg" alt="Francesco Mistero"></div>
-      <figcaption><span>@Kappaemmedev</span><span class="live">building now</span></figcaption>
+      <figcaption><span>@Kappaemmedev</span><span>Napoli · CS @ Federico II</span></figcaption>
     </figure>
   </div>
 </section>
@@ -283,34 +302,49 @@ a.cell:hover .shot img{transform:scale(1.035);filter:saturate(1)}
       <p>Apps and sites I build and keep running.</p>
       <a class="more" href="https://github.com/Kappaemme-git?tab=repositories" target="_blank" rel="noopener">all on GitHub ↗</a>
     </div>
-    <div class="grid work">
-      <a class="cell feature rv" href="https://apps.apple.com/it/app/metodo-zac/id6800744272" target="_blank" rel="noopener">
-        <div class="shot icon"><img src="../../images/metodo-zac-app-icon.jpg" alt=""></div>
-        <div class="meta">
-          <span class="n">Metodo ZAC <small>iPhone app</small></span><span class="s"><span class="live">App Store</span><span class="ar">↗</span></span>
+    <div class="work">
+      <nav class="plist" id="plist">
+        <a class="prow rv on" data-i="0" data-url="apps.apple.com · Metodo ZAC" href="https://apps.apple.com/it/app/metodo-zac/id6800744272" target="_blank" rel="noopener">
+          <span class="th"><img src="../../images/metodo-zac-app-icon.jpg" alt="" loading="lazy"></span>
+          <span class="n">Metodo ZAC <small>iPhone app</small></span>
           <span class="d">Coach-led workouts, progress tracking and check-ins.</span>
+          <span class="s"><span class="live">App Store</span><span class="ar">↗</span></span>
+        </a>
+        <a class="prow rv" data-i="1" data-url="metodozac.com" href="https://www.metodozac.com/" target="_blank" rel="noopener">
+          <span class="th"><img src="shots/metodozac-site.jpg" alt="" loading="lazy"></span>
+          <span class="n">Metodo ZAC <small>Website</small></span>
+          <span class="d">Coaching programs, client journeys and the digital home for Metodo ZAC.</span>
+          <span class="s"><span class="live">Live</span><span class="ar">↗</span></span>
+        </a>
+        <a class="prow rv" data-i="2" data-url="vibedesk.online" href="https://www.vibedesk.online/" target="_blank" rel="noopener">
+          <span class="th"><img src="shots/vibedesk.jpg" alt="" loading="lazy"></span>
+          <span class="n">VibeDesk <small>Web app</small></span>
+          <span class="d">A study and work companion I am currently building.</span>
+          <span class="s"><span>Building</span><span class="ar">↗</span></span>
+        </a>
+        <a class="prow rv" data-i="3" data-url="pocketflow.online" href="https://www.pocketflow.online/" target="_blank" rel="noopener">
+          <span class="th"><img src="shots/pocketflow.jpg" alt="" loading="lazy"></span>
+          <span class="n">PocketFlow <small>Mac app</small></span>
+          <span class="d">Minimal widget app for deep focus — tasks, timer and music.</span>
+          <span class="s"><span class="live">Live</span><span class="ar">↗</span></span>
+        </a>
+        <a class="prow rv" data-i="4" data-url="glorydraw.online" href="https://www.glorydraw.online/" target="_blank" rel="noopener">
+          <span class="th"><img src="shots/glorydraw.jpg" alt="" loading="lazy"></span>
+          <span class="n">Glory Draw <small>Web app</small></span>
+          <span class="d">Fantasy football app for drafting a World Cup dream team.</span>
+          <span class="s"><span class="live">Live</span><span class="ar">↗</span></span>
+        </a>
+      </nav>
+      <div class="preview rv" aria-hidden="true">
+        <div class="pv" id="pv"><span class="tick t1"></span><span class="tick t2"></span>
+          <figure class="icon on" data-i="0"><img src="../../images/metodo-zac-app-icon.jpg" alt=""></figure>
+          <figure class="" data-i="1"><img src="shots/metodozac-site.jpg" alt=""></figure>
+          <figure class="" data-i="2"><img src="shots/vibedesk.jpg" alt=""></figure>
+          <figure class="" data-i="3"><img src="shots/pocketflow.jpg" alt=""></figure>
+          <figure class="sq" data-i="4"><img src="shots/glorydraw.jpg" alt=""></figure>
         </div>
-      </a>
-      <a class="cell rv" href="https://www.metodozac.com/" target="_blank" rel="noopener">
-        <div class="shot"><img src="shots/metodozac-site.jpg" alt=""></div>
-        <div class="meta"><span class="n">Metodo ZAC <small>Website</small></span><span class="s"><span class="live">Live</span><span class="ar">↗</span></span>
-          <span class="d">Coaching programs, client journeys and the digital home for Metodo ZAC.</span></div>
-      </a>
-      <a class="cell rv" href="https://www.vibedesk.online/" target="_blank" rel="noopener">
-        <div class="shot"><img src="shots/vibedesk.jpg" alt=""></div>
-        <div class="meta"><span class="n">VibeDesk <small>Web app</small></span><span class="s"><span>Building</span><span class="ar">↗</span></span>
-          <span class="d">A study and work companion I am currently building.</span></div>
-      </a>
-      <a class="cell rv" href="https://www.pocketflow.online/" target="_blank" rel="noopener">
-        <div class="shot"><img src="shots/pocketflow.jpg" alt=""></div>
-        <div class="meta"><span class="n">PocketFlow <small>Mac app</small></span><span class="s"><span class="live">Live</span><span class="ar">↗</span></span>
-          <span class="d">Minimal widget app for deep focus — tasks, timer and music.</span></div>
-      </a>
-      <a class="cell rv" href="https://www.glorydraw.online/" target="_blank" rel="noopener">
-        <div class="shot square"><img src="shots/glorydraw.jpg" alt=""></div>
-        <div class="meta"><span class="n">Glory Draw <small>Web app</small></span><span class="s"><span class="live">Live</span><span class="ar">↗</span></span>
-          <span class="d">Fantasy football app for drafting a World Cup dream team.</span></div>
-      </a>
+        <div class="pcap"><span id="pvUrl">apps.apple.com · Metodo ZAC</span><span id="pvIdx">1 / 5</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -325,16 +359,16 @@ a.cell:hover .shot img{transform:scale(1.035);filter:saturate(1)}
     <div>
       <p class="xline rv">Quote-posted <span>five times</span> by Greg Brockman, <span>OpenAI co-founder.</span></p>
       <dl class="grid stats rv">
-        <div class="cell"><dt>Combined views</dt><dd>1.8M+</dd></div>
-        <div class="cell"><dt>Likes</dt><dd>10K+</dd></div>
-        <div class="cell"><dt>Posts by Greg</dt><dd>5</dd></div>
+        <div class="cell"><dt>Combined views</dt><dd><span class="cu" data-count="1.8" data-dec="1">1.8</span>M+</dd></div>
+        <div class="cell"><dt>Likes</dt><dd><span class="cu" data-count="10">10</span>K+</dd></div>
+        <div class="cell"><dt>Posts by Greg</dt><dd><span class="cu" data-count="5">5</span></dd></div>
       </dl>
-      <div class="grid posts rv">
-        <a class="cell" href="https://x.com/gdb/status/2076686329686171666" target="_blank" rel="noopener"><q>Codex for finding customers for your startup:</q><small><span>692K views</span><span class="ar">↗</span></small></a>
-        <a class="cell" href="https://x.com/gdb/status/2050972114077843772" target="_blank" rel="noopener"><q>codex for startup ideas</q><small><span>395K views</span><span class="ar">↗</span></small></a>
-        <a class="cell" href="https://x.com/gdb/status/2055646916499714488" target="_blank" rel="noopener"><q>codex for improving computational complexity</q><small><span>331K views</span><span class="ar">↗</span></small></a>
-        <a class="cell" href="https://x.com/gdb/status/2055285857628676399" target="_blank" rel="noopener"><q>codex for finding local businesses who may need help building a website:</q><small><span>292K views</span><span class="ar">↗</span></small></a>
-        <a class="cell" href="https://x.com/gdb/status/2084074129930772953" target="_blank" rel="noopener"><q>codex for customer feedback → roadmap</q><small><span>138K views</span><span class="ar">↗</span></small></a>
+      <div class="grid posts">
+        <a class="cell rv" href="https://x.com/gdb/status/2076686329686171666" target="_blank" rel="noopener"><q>Codex for finding customers for your startup:</q><small><span>692K views</span><span class="ar">↗</span></small></a>
+        <a class="cell rv" href="https://x.com/gdb/status/2050972114077843772" target="_blank" rel="noopener"><q>codex for startup ideas</q><small><span>395K views</span><span class="ar">↗</span></small></a>
+        <a class="cell rv" href="https://x.com/gdb/status/2055646916499714488" target="_blank" rel="noopener"><q>codex for improving computational complexity</q><small><span>331K views</span><span class="ar">↗</span></small></a>
+        <a class="cell rv" href="https://x.com/gdb/status/2055285857628676399" target="_blank" rel="noopener"><q>codex for finding local businesses who may need help building a website:</q><small><span>292K views</span><span class="ar">↗</span></small></a>
+        <a class="cell rv" href="https://x.com/gdb/status/2084074129930772953" target="_blank" rel="noopener"><q>codex for customer feedback → roadmap</q><small><span>138K views</span><span class="ar">↗</span></small></a>
       </div>
     </div>
   </div>
@@ -350,19 +384,19 @@ a.cell:hover .shot img{transform:scale(1.035);filter:saturate(1)}
     <div class="grid skills rv">
       <div class="cell">
         <div class="col-h">Most starred</div>
-        <a class="srow" href="https://github.com/Kappaemme-git/codex-first-customer-finder-skill" target="_blank" rel="noopener"><b>codex-first-customer-finder-skill</b><span>Find evidence-backed first customers and draft outreach.</span><i>★ 1k+<span class="ar">↗</span></i></a>
-        <a class="srow" href="https://github.com/Kappaemme-git/codex-startup-pressure-test-skill" target="_blank" rel="noopener"><b>codex-startup-pressure-test-skill</b><span>Pressure-test startup ideas before building the MVP.</span><i>★ 900+<span class="ar">↗</span></i></a>
-        <a class="srow" href="https://github.com/Kappaemme-git/codex-complexity-optimizer" target="_blank" rel="noopener"><b>codex-complexity-optimizer</b><span>Analyze code complexity and find safe performance wins.</span><i>★ 900+<span class="ar">↗</span></i></a>
-        <a class="srow" href="https://github.com/Kappaemme-git/local-client-prospector-skill" target="_blank" rel="noopener"><b>local-client-prospector-skill</b><span>Find local businesses that need a better website.</span><i>★ 150+<span class="ar">↗</span></i></a>
-        <a class="srow" href="https://github.com/Kappaemme-git/codex-bug-reproducer" target="_blank" rel="noopener"><b>codex-bug-reproducer</b><span>Reproduce bugs and prove fixes with regression evidence.</span><i>★ 70+<span class="ar">↗</span></i></a>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/codex-first-customer-finder-skill" target="_blank" rel="noopener"><b>codex-first-customer-finder-skill</b><span>Find evidence-backed first customers and draft outreach.</span><i>★ 1k+<span class="ar">↗</span></i></a>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/codex-startup-pressure-test-skill" target="_blank" rel="noopener"><b>codex-startup-pressure-test-skill</b><span>Pressure-test startup ideas before building the MVP.</span><i>★ 900+<span class="ar">↗</span></i></a>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/codex-complexity-optimizer" target="_blank" rel="noopener"><b>codex-complexity-optimizer</b><span>Analyze code complexity and find safe performance wins.</span><i>★ 900+<span class="ar">↗</span></i></a>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/local-client-prospector-skill" target="_blank" rel="noopener"><b>local-client-prospector-skill</b><span>Find local businesses that need a better website.</span><i>★ 150+<span class="ar">↗</span></i></a>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/codex-bug-reproducer" target="_blank" rel="noopener"><b>codex-bug-reproducer</b><span>Reproduce bugs and prove fixes with regression evidence.</span><i>★ 70+<span class="ar">↗</span></i></a>
       </div>
       <div class="cell">
         <div class="col-h">Recent releases</div>
-        <a class="srow" href="https://github.com/Kappaemme-git/astra-ad-studio" target="_blank" rel="noopener"><b>astra-ad-studio</b><span>Finished ads, campaign variants and motion previews.</span><i><span class="ar">↗</span></i></a>
-        <a class="srow" href="https://github.com/Kappaemme-git/codex-code-avengers" target="_blank" rel="noopener"><b>codex-code-avengers</b><span>Six review roles for evidence-backed code reviews.</span><i><span class="ar">↗</span></i></a>
-        <a class="srow" href="https://github.com/Kappaemme-git/codex-dev-team" target="_blank" rel="noopener"><b>codex-dev-team</b><span>A five-role engineering workflow in Codex.</span><i><span class="ar">↗</span></i></a>
-        <a class="srow" href="https://github.com/Kappaemme-git/startup-feedback-engine" target="_blank" rel="noopener"><b>startup-feedback-engine</b><span>Turn customer feedback into prioritized opportunities.</span><i><span class="ar">↗</span></i></a>
-        <a class="srow" href="https://github.com/Kappaemme-git/app-store-review-guardian" target="_blank" rel="noopener"><b>app-store-review-guardian</b><span>Audit an iOS app before App Store submission.</span><i><span class="ar">↗</span></i></a>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/astra-ad-studio" target="_blank" rel="noopener"><b>astra-ad-studio</b><span>Finished ads, campaign variants and motion previews.</span><i><span class="ar">↗</span></i></a>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/codex-code-avengers" target="_blank" rel="noopener"><b>codex-code-avengers</b><span>Six review roles for evidence-backed code reviews.</span><i><span class="ar">↗</span></i></a>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/codex-dev-team" target="_blank" rel="noopener"><b>codex-dev-team</b><span>A five-role engineering workflow in Codex.</span><i><span class="ar">↗</span></i></a>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/startup-feedback-engine" target="_blank" rel="noopener"><b>startup-feedback-engine</b><span>Turn customer feedback into prioritized opportunities.</span><i><span class="ar">↗</span></i></a>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/app-store-review-guardian" target="_blank" rel="noopener"><b>app-store-review-guardian</b><span>Audit an iOS app before App Store submission.</span><i><span class="ar">↗</span></i></a>
       </div>
     </div>
   </div>
@@ -388,19 +422,19 @@ a.cell:hover .shot img{transform:scale(1.035);filter:saturate(1)}
       <h2>Stack</h2><span class="count">12 tools</span>
       <p>The languages, frameworks and services behind these projects.</p>
     </div>
-    <div class="grid stack rv">
-      <div class="cell"><img src="logos/c.svg" alt=""><div><b>C</b><small>language</small></div></div>
-      <div class="cell"><img src="logos/java.svg" alt=""><div><b>Java</b><small>language</small></div></div>
-      <div class="cell"><img src="logos/javascript.svg" alt=""><div><b>JavaScript</b><small>language</small></div></div>
-      <div class="cell"><img src="logos/python.svg" alt=""><div><b>Python</b><small>language</small></div></div>
-      <div class="cell"><img src="logos/react.svg" alt=""><div><b>React</b><small>framework</small></div></div>
-      <div class="cell"><img src="logos/electron.svg" alt=""><div><b>Electron</b><small>framework</small></div></div>
-      <div class="cell inv"><img src="logos/github.svg" alt=""><div><b>GitHub</b><small>platform</small></div></div>
-      <div class="cell"><img src="logos/vscode.svg" alt=""><div><b>VS Code</b><small>editor</small></div></div>
-      <div class="cell"><img src="logos/firebase.svg" alt=""><div><b>Firebase</b><small>backend</small></div></div>
-      <div class="cell"><img src="logos/postgresql.svg" alt=""><div><b>PostgreSQL</b><small>database</small></div></div>
-      <div class="cell"><img src="logos/railway.svg" alt=""><div><b>Railway</b><small>deploy</small></div></div>
-      <div class="cell"><img src="logos/stripe.svg" alt=""><div><b>Stripe</b><small>payments</small></div></div>
+    <div class="grid stack">
+      <div class="cell rv"><img src="logos/c.svg" alt=""><div><b>C</b><small>language</small></div></div>
+      <div class="cell rv"><img src="logos/java.svg" alt=""><div><b>Java</b><small>language</small></div></div>
+      <div class="cell rv"><img src="logos/javascript.svg" alt=""><div><b>JavaScript</b><small>language</small></div></div>
+      <div class="cell rv"><img src="logos/python.svg" alt=""><div><b>Python</b><small>language</small></div></div>
+      <div class="cell rv"><img src="logos/react.svg" alt=""><div><b>React</b><small>framework</small></div></div>
+      <div class="cell rv"><img src="logos/electron.svg" alt=""><div><b>Electron</b><small>framework</small></div></div>
+      <div class="cell inv rv"><img src="logos/github.svg" alt=""><div><b>GitHub</b><small>platform</small></div></div>
+      <div class="cell rv"><img src="logos/vscode.svg" alt=""><div><b>VS Code</b><small>editor</small></div></div>
+      <div class="cell rv"><img src="logos/firebase.svg" alt=""><div><b>Firebase</b><small>backend</small></div></div>
+      <div class="cell rv"><img src="logos/postgresql.svg" alt=""><div><b>PostgreSQL</b><small>database</small></div></div>
+      <div class="cell rv"><img src="logos/railway.svg" alt=""><div><b>Railway</b><small>deploy</small></div></div>
+      <div class="cell rv"><img src="logos/stripe.svg" alt=""><div><b>Stripe</b><small>payments</small></div></div>
     </div>
   </div>
 </section>
@@ -445,7 +479,7 @@ a.cell:hover .shot img{transform:scale(1.035);filter:saturate(1)}
   else { let i = 0; setTimeout(function step(){ el.textContent = txt.slice(0, ++i); if (i < txt.length) setTimeout(step, 55 + Math.random()*60); }, 700); }
 
   // telemetry count-up
-  if (!reduce) document.querySelectorAll('[data-count]').forEach(n => {
+  if (!reduce) document.querySelectorAll('.telemetry [data-count]').forEach(n => {
     const end = +n.dataset.count, dec = +(n.dataset.dec || 0), t0 = performance.now() + 900;
     n.textContent = (0).toFixed(dec);
     (function tick(t){ const p = Math.min(Math.max((t - t0) / 1200, 0), 1), e = 1 - Math.pow(1 - p, 3);
@@ -463,6 +497,52 @@ a.cell:hover .shot img{transform:scale(1.035);filter:saturate(1)}
     if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
   ['work','on-x','skills','bots','stack','contact'].forEach(id => spy.observe(document.getElementById(id)));
+
+  // generic count-up, used by the hero and the On X stats
+  const countUp = (n, delay = 0) => {
+    const end = +n.dataset.count, dec = +(n.dataset.dec || 0), t0 = performance.now() + delay;
+    n.textContent = (0).toFixed(dec);
+    (function tick(t){ const p = Math.min(Math.max((t - t0) / 1300, 0), 1), e = 1 - Math.pow(1 - p, 3);
+      n.textContent = (end * e).toFixed(dec); if (p < 1) requestAnimationFrame(tick); })(t0);
+  };
+
+  // stagger siblings inside each grid/list
+  document.querySelectorAll('.grid, .plist, .skills .cell').forEach(g =>
+    [...g.children].filter(c => c.classList.contains('rv')).forEach((c, i) => c.style.transitionDelay = (i * 70) + 'ms'));
+
+  // section label typing + line draw + stats count-up, once per section
+  const secIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const sec = e.target; secIO.unobserve(sec); sec.classList.add('lit');
+    const h = sec.querySelector('.sec-l h2');
+    if (h && !reduce) {
+      const t = h.dataset.t; let i = 0; h.textContent = ''; const c = document.createElement('span'); c.className = 'tc';
+      const tx = document.createTextNode(''); h.append(tx, c);
+      (function step(){ tx.data = t.slice(0, ++i); if (i < t.length) setTimeout(step, 45 + Math.random()*45); else h.classList.add('done'); })();
+    }
+    if (!reduce) sec.querySelectorAll('.cu').forEach(n => countUp(n, 250));
+  }), { rootMargin: '0px 0px -20% 0px' });
+  document.querySelectorAll('.sec').forEach(sec => { const h = sec.querySelector('.sec-l h2'); if (h) h.dataset.t = h.textContent; secIO.observe(sec); });
+
+  // work: hover/focus switches the preview, and it cycles on its own until touched
+  const rows = [...document.querySelectorAll('.prow')], figs = [...document.querySelectorAll('#pv figure')];
+  const pvUrl = document.getElementById('pvUrl'), pvIdx = document.getElementById('pvIdx');
+  let cur = 0, timer = null, touched = false;
+  const show = i => {
+    if (i === cur && rows[i].classList.contains('on')) return;
+    cur = i;
+    rows.forEach((r, k) => r.classList.toggle('on', k === i));
+    figs.forEach((f, k) => f.classList.toggle('on', k === i));
+    pvUrl.textContent = rows[i].dataset.url; pvIdx.textContent = (i + 1) + ' / ' + rows.length;
+  };
+  rows.forEach((r, i) => { r.addEventListener('mouseenter', () => { touched = true; clearInterval(timer); show(i); }); r.addEventListener('focus', () => show(i)); });
+  document.getElementById('plist').addEventListener('mouseleave', () => { touched = false; start(); });
+  const start = () => { clearInterval(timer); if (!reduce && matchMedia('(min-width: 761px)').matches) timer = setInterval(() => { if (!touched) show((cur + 1) % rows.length); }, 3200); };
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : clearInterval(timer))).observe(document.getElementById('work'));
+
+  // gentle parallax on the portrait
+  const por = document.querySelector('.portrait');
+  if (!reduce) addEventListener('scroll', () => { if (scrollY < innerHeight) por.style.transform = `translateY(${scrollY * -0.08}px)`; }, { passive: true });
 
   // reveal
   const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
