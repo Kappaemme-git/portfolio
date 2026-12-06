@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kappaemme — black hybrid prototype v2</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="CS student at Federico II. Apps, websites and products, open-source tools and a soft spot for electronics.">
+<!-- link preview: ship og/home.png to /images/og/home.png when this goes live -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kappaemme">
+<meta property="og:title" content="Francesco Mistero — Kappaemme">
+<meta property="og:description" content="CS student at Federico II. Apps, websites and products, open-source tools and a soft spot for electronics.">
+<meta property="og:url" content="https://kappaemme.dev/">
+<meta property="og:image" content="https://kappaemme.dev/images/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Black card with the name Francesco Mistero, a blue caret and CS student at Federico II.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@Kappaemmedev">
+<meta name="twitter:title" content="Francesco Mistero — Kappaemme">
+<meta name="twitter:description" content="CS student at Federico II. Apps, websites and products, open-source tools and a soft spot for electronics.">
+<meta name="twitter:image" content="https://kappaemme.dev/images/og/home.png">
+<meta name="twitter:image:alt" content="Black card with the name Francesco Mistero, a blue caret and CS student at Federico II.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --raise:#0a0a0a; --line:#2f3336; --line-soft:#16181c;
+  --text:#e7e9ea; --dim:#71767b; --faint:#4a4e52;
+  --blue:#2474f7; --live:#00ba7c;
+  --sans:"Geist",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+  --wrap:1280px; --gut:40px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--text);color:#000}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto;z-index:20;height:64px;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.bar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.bar.solid{background:rgba(0,0,0,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line-soft)}
+.brand{display:flex;align-items:center;gap:12px;font:500 12px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase}
+.brand img{width:22px;height:22px;filter:invert(1)}
+.nav{display:flex;gap:30px}
+.nav a{position:relative;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);transition:color .2s;padding:6px 0}
+.nav a:hover,.nav a.on{color:var(--text)}
+.nav a.on::before{content:"";position:absolute;left:-11px;top:5px;width:2px;height:12px;background:var(--blue);animation:blink 1.05s steps(1) infinite}
+.menu-btn{display:none;background:none;border:0;color:var(--text);font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;padding:8px 0}
+
+/* ---------- hero: text left, crisp portrait right ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden}
+.hero .wrap{width:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:72px;align-items:center}
+.scan{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(231,233,234,.7),transparent);box-shadow:0 0 18px rgba(231,233,234,.35);animation:scan 2.2s .15s cubic-bezier(.6,0,.2,1) forwards;opacity:0;pointer-events:none}
+@keyframes scan{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+.path{font:400 12px/1 var(--mono);color:var(--dim);margin-bottom:24px}
+.path b{color:var(--blue);font-weight:400}
+h1{font:500 clamp(34px,4.6vw,66px)/1.04 var(--sans);letter-spacing:.07em;text-transform:uppercase;min-height:2.08em}
+h1 .cur{display:inline-block;width:.09em;height:.82em;margin-left:.12em;background:var(--blue);vertical-align:-.04em;animation:blink 1.05s steps(1) infinite}
+.lede{max-width:520px;margin-top:22px;font-size:17px;line-height:1.55;color:#b9bdc0}
+.lede strong{color:var(--text);font-weight:500}
+.telemetry{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;margin-top:36px;border-top:1px solid var(--line)}
+.telemetry div{padding:14px 30px 0 0;margin-right:30px;border-right:1px solid var(--line-soft)}
+.telemetry div:last-child{border-right:0;margin-right:0}
+.telemetry dt{font:400 10.5px/1 var(--mono);color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+.telemetry dd{font:500 21px/1 var(--sans);margin-top:9px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.ctas{display:flex;gap:14px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 26px;border:1px solid rgba(231,233,234,.85);font:500 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
+.btn:hover{background:var(--text);color:#000}
+.btn.ghost{border-color:var(--line);color:var(--dim)}
+.btn.ghost:hover{border-color:var(--text);color:var(--text);background:none}
+
+.portrait{position:relative;justify-self:end;width:100%;max-width:440px}
+.portrait .frame{position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line);opacity:0;transform:translateY(14px);animation:rise 1.1s .35s cubic-bezier(.2,.7,.2,1) forwards}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.portrait:hover img{transform:scale(1.03)}
+@keyframes rise{to{opacity:1;transform:none}}
+/* corner ticks — viewfinder detail */
+.portrait .frame::before,.portrait .frame::after{content:"";position:absolute;width:18px;height:18px;border:1px solid rgba(255,255,255,.75);z-index:1}
+.portrait .frame::before{top:12px;left:12px;border-right:0;border-bottom:0}
+.portrait .frame::after{bottom:12px;right:12px;border-left:0;border-top:0}
+.portrait figcaption{display:flex;justify-content:space-between;margin-top:12px;font:400 11px/1 var(--mono);color:var(--dim);letter-spacing:.06em}
+.portrait figcaption .live{color:var(--text)}
+
+.live{display:inline-flex;align-items:center;gap:7px}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--live);box-shadow:0 0 8px var(--live)}
+
+/* ---------- sections: label column + content ---------- */
+.sec{border-top:1px solid var(--line-soft);padding:88px 0}
+.sec .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px}
+.sec .wrap > *{min-width:0}
+.sec-l h2{font:500 12px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase}
+.sec-l .count{display:block;margin-top:12px;font:400 11px/1 var(--mono);color:var(--dim)}
+.sec-l p{margin-top:20px;color:var(--dim);font-size:14px;line-height:1.55;max-width:220px}
+.sec-l .more{display:inline-block;margin-top:22px;font:400 12px/1 var(--mono);color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:4px;transition:color .2s,border-color .2s}
+.sec-l .more:hover{color:var(--text);border-color:var(--blue)}
+
+/* hairline grid: cells share 1px lines, square corners, no floating cards */
+.grid{display:grid;border-top:1px solid var(--line-soft);border-left:1px solid var(--line-soft)}
+.cell{background:var(--bg);position:relative;transition:background .25s;border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+a.cell:hover{background:var(--raise)}
+.ar{display:inline-block;color:var(--dim);transition:transform .2s,color .2s}
+a.cell:hover .ar{transform:translate(2px,-2px);color:var(--text)}
+
+/* work */
+/* work — list + live preview */
+.work{display:grid;grid-template-columns:1fr minmax(0,1.05fr);gap:40px;align-items:start}
+.plist{border-top:1px solid var(--line-soft)}
+.prow{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:22px 4px 22px 18px;border-bottom:1px solid var(--line-soft);color:var(--dim);transition:color .3s,padding .35s cubic-bezier(.2,.7,.2,1)}
+.prow::before{content:"";position:absolute;left:0;top:24px;width:2px;height:20px;background:var(--blue);transform:scaleY(0);transform-origin:top;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.prow.on{color:var(--text);padding-left:26px}
+.prow.on::before{transform:scaleY(1);animation:blink 1.05s steps(1) .3s infinite}
+.prow .n{display:flex;align-items:baseline;gap:12px;font-size:21px;font-weight:500;letter-spacing:-.01em}
+.prow .n small{font:400 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.prow .d{grid-column:1;font-size:14px;color:var(--dim);line-height:1.45;max-height:0;opacity:0;overflow:hidden;transition:max-height .4s ease,opacity .3s ease}
+.prow.on .d{max-height:60px;opacity:1}
+.prow .s{grid-row:1/3;grid-column:2;align-self:center;display:flex;gap:14px;align-items:center;font:400 11.5px/1 var(--mono);color:var(--dim)}
+.prow .ar{transition:transform .25s,color .25s}
+.prow.on .ar{transform:translate(3px,-3px);color:var(--text)}
+.prow .th{display:none}
+.preview{position:sticky;top:96px}
+.pv{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line-soft);background:#050505}
+.pv figure{position:absolute;inset:0;opacity:0;clip-path:inset(0 0 100% 0);transform:scale(1.06);transition:opacity .5s ease,clip-path .7s cubic-bezier(.7,0,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.pv figure.on{opacity:1;clip-path:inset(0 0 0 0);transform:none}
+.pv img{width:100%;height:100%;object-fit:cover}
+.pv .icon{display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#13204a 0,#070b19 70%)}
+.pv .vd{background:radial-gradient(120% 90% at 50% 40%,#3a2a52 0,#120b1c 70%)}
+.pv .icon img{width:30%;height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.pv .web{display:flex;flex-direction:column;background:#07090f}
+.pv .wbar{flex:none;height:30px;display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:1px solid var(--line-soft);background:#0a0a0a}
+.pv .wbar i{width:8px;height:8px;border-radius:50%;background:#2f3336}
+.pv .wbar em{font:400 10.5px/1 var(--mono);font-style:normal;color:var(--dim);margin:0 auto;padding-right:34px}
+.pv .web img{flex:1;min-height:0;object-position:50% 0}
+.pv::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.35))}
+.pv .tick{position:absolute;z-index:2;width:16px;height:16px;border:1px solid rgba(255,255,255,.7)}
+.pv .t1{top:42px;left:12px;border-right:0;border-bottom:0}.pv .t2{bottom:12px;right:12px;border-left:0;border-top:0}
+.pcap{display:flex;justify-content:space-between;margin-top:12px;font:400 11px/1 var(--mono);color:var(--dim)}
+.pcap #pvUrl{color:var(--text)}
+
+/* on x — stat band */
+.xline{font-size:clamp(20px,2.2vw,30px);line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+.xline span{color:var(--dim)}
+.stats{grid-template-columns:repeat(3,1fr);margin-top:36px}
+.stats .cell{padding:26px 24px}
+.stats dt{font:400 10.5px/1 var(--mono);color:var(--dim);letter-spacing:.14em;text-transform:uppercase}
+.stats dd{font:500 clamp(34px,4vw,52px)/1 var(--sans);margin-top:14px;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+/* on x — X-style post cards in a scroll strip */
+.xs-wrap{position:relative;margin-top:-1px}
+.xs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(330px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-left:1px solid var(--line-soft);border-top:1px solid var(--line-soft)}
+.xs::-webkit-scrollbar{display:none}
+.xpost{scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;padding:18px 18px 14px;border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);transition:background .25s}
+.xpost:hover{background:#080808}
+.xh{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center}
+.xh img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.xn{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.xn b{display:flex;align-items:center;gap:4px;font-weight:600;font-size:15px}
+.xn span{color:var(--dim);font-size:14px}
+.vf{width:17px;height:17px;flex:none}
+.xlogo{width:18px;height:18px;color:var(--text);opacity:.9}
+.xt{font-size:15.5px;line-height:1.4;letter-spacing:-.005em}
+.xq{border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;transition:border-color .25s}
+.xpost:hover .xq{border-color:#3e4246}
+.xq .xh{grid-template-columns:22px 1fr;gap:8px}
+.xq .xh img{width:22px;height:22px}
+.xq .xn{flex-direction:row;gap:6px;align-items:baseline;overflow:hidden;white-space:nowrap}
+.xq .xn span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.xq .xn b{flex:none}
+.xq .xn b{font-size:14px}.xq .xn span{font-size:13.5px}
+.xq p{font-size:13.5px;line-height:1.4;text-transform:uppercase;letter-spacing:.01em}
+.xq small{font:400 10.5px/1 var(--mono);color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+.xm{display:flex;align-items:center;gap:22px;margin-top:auto;padding-top:4px;color:var(--dim);font-size:13px}
+.xm span{display:inline-flex;align-items:center;gap:6px}
+.xm svg{width:17px;height:17px}
+.xm .heart{transition:color .2s,transform .3s cubic-bezier(.2,1.6,.4,1)}
+.xpost:hover .xm .heart{color:#f91880;transform:scale(1.15)}
+.xm em{margin-left:auto;font-style:normal;color:var(--text);font-weight:500;display:inline-flex;gap:6px;align-items:center}
+.xm em .ar{color:inherit}
+.xpost:hover .xm em .ar{transform:translate(2px,-2px)}
+.xs-wrap::after{content:"";position:absolute;top:1px;right:0;bottom:0;width:80px;background:linear-gradient(90deg,transparent,#000);pointer-events:none;transition:opacity .3s}
+.xs-wrap.end::after{opacity:0}
+.xs-nav{display:flex;gap:8px;margin-top:22px}
+.xs-nav button{width:38px;height:38px;border:1px solid var(--line);background:none;color:var(--text);font:400 15px/1 var(--mono);cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.xs-nav button:hover{background:var(--text);color:#000}
+.xs-nav button:disabled{opacity:.3;pointer-events:none}
+.xs-bar{height:1px;background:var(--line-soft);margin-top:-1px;position:relative}
+.xs-bar i{position:absolute;left:0;top:0;height:1px;background:var(--text);width:20%;transition:transform .2s linear}
+
+/* skills — two columns of rows */
+.skills{grid-template-columns:1fr 1fr}
+.skills .col-h{padding:16px 22px;font:400 11px/1 var(--mono);color:var(--dim);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--line-soft)}
+.skills .cell{padding:0}
+.srow{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:15px 22px;border-bottom:1px solid var(--line-soft);transition:background .2s}
+.srow:last-child{border-bottom:0}
+.srow:hover{background:var(--raise)}
+.srow b{font:400 13.5px/1.35 var(--mono);color:var(--text);word-break:break-word}
+.srow span{grid-column:1;color:var(--dim);font-size:13.5px;line-height:1.4}
+.srow i{grid-row:1/3;grid-column:2;align-self:center;font:400 12px/1 var(--mono);font-style:normal;color:var(--dim);display:flex;gap:12px}
+.srow:hover i .ar{transform:translate(2px,-2px);color:var(--text)}
+
+/* bots */
+.bots{grid-template-columns:1fr 1fr}
+.bots .cell{display:grid;grid-template-columns:96px 1fr auto;gap:22px;align-items:center;padding:26px}
+.bots img{width:96px;height:96px}
+.bots b{font-weight:500;font-size:18px;display:block;color:var(--text)}
+.bots span{color:var(--dim);font-size:14px}
+
+/* stack — logos */
+.stack{grid-template-columns:repeat(6,1fr)}
+.stack .cell{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:22px 20px 18px}
+.stack img{width:34px;height:34px;object-fit:contain;filter:grayscale(.15);transition:transform .3s,filter .3s}
+.stack .cell:hover img{transform:translateY(-2px);filter:none}
+.stack .cell:hover{background:var(--raise)}
+.stack .inv img{filter:invert(1) grayscale(1)}
+.stack b{font-weight:500;font-size:14px}
+.stack small{display:block;font:400 10.5px/1.4 var(--mono);color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+
+/* log */
+.log{grid-template-columns:repeat(3,1fr)}
+.log .cell{padding:24px 22px 26px}
+.log time{font:400 11px/1 var(--mono);color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.log b{display:block;font-weight:500;font-size:17px;margin-top:16px}
+.log p{color:var(--dim);font-size:14px;margin-top:6px;line-height:1.5}
+
+/* contact */
+.contact{border-top:1px solid var(--line-soft);padding:96px 0 40px}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end}
+.contact h3{font:500 clamp(30px,3.8vw,52px)/1.08 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.contact .lede{font-size:16px}
+.links{border-top:1px solid var(--line-soft)}
+.links a{display:grid;grid-template-columns:40px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line-soft);font-size:15px;transition:padding .25s}
+.links .ico{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);color:var(--text);transition:background .25s,color .25s,border-color .25s}
+.links .ico svg{width:18px;height:18px}
+.links a .v{font:400 12px/1.7 var(--mono);color:var(--dim);transition:color .2s}
+.links a:hover{padding-left:8px}
+.links a:hover .ico{background:var(--text);color:#000;border-color:var(--text)}
+.links a:hover .v{color:var(--text)}
+.legal{grid-column:1/-1;display:flex;justify-content:space-between;margin-top:48px;font:400 11px/1 var(--mono);color:var(--faint)}
+
+/* on x — scattered cards on wide screens */
+@media (min-width:1101px){
+  .xs-wrap{margin-top:56px}
+  .xs-wrap::after,.xs-bar,.xs-nav{display:none}
+  .xs{display:block;position:relative;height:700px;overflow:visible;border:0}
+  .xpost{position:absolute;width:min(360px,30%);left:var(--l);top:var(--t);background:#000;border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.6);
+    --dx:0px;--dy:0px;transform:translate(var(--dx),var(--dy)) rotate(var(--r));cursor:grab;user-select:none;touch-action:none;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s,opacity .6s ease}
+  .xpost.rv{opacity:0;transform:translate(calc(var(--sx) + var(--dx)),calc(var(--sy) + var(--dy))) rotate(0deg) scale(.9)}
+  .xpost.rv.in{opacity:1;transform:translate(var(--dx),var(--dy)) rotate(var(--r));transition-duration:.9s}
+  .xpost:hover,.xpost.drag{z-index:20;border-color:#4a4e52;box-shadow:0 40px 90px rgba(0,0,0,.85),0 0 0 1px #2f3336;transform:translate(var(--dx),calc(var(--dy) - 8px)) rotate(0deg) scale(1.03)!important;background:#050505}
+  .xpost.drag{cursor:grabbing;transition:box-shadow .3s,border-color .3s!important}
+  .xpost:nth-child(1){--l:0%;--t:10px;--r:-4deg;--sx:150%;--sy:200px;z-index:1}
+  .xpost:nth-child(2){--l:35%;--t:40px;--r:2.5deg;--sx:20%;--sy:180px;z-index:2}
+  .xpost:nth-child(3){--l:70%;--t:0px;--r:-2deg;--sx:-110%;--sy:210px;z-index:3}
+  .xpost:nth-child(4){--l:13%;--t:300px;--r:3deg;--sx:100%;--sy:-120px;z-index:4}
+  .xpost:nth-child(5){--l:53%;--t:320px;--r:-3deg;--sx:-30%;--sy:-140px;z-index:5}
+  .xs-hint{display:block}
+}
+.xs-hint{display:none;margin-top:18px;font:400 11px/1 var(--mono);color:var(--faint)}
+
+/* section line draw + typed labels */
+.sec{position:relative}
+.sec::before{content:"";position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(231,233,234,.55) 30%,rgba(36,116,247,.8) 50%,rgba(231,233,234,.55) 70%,transparent);transform:scaleX(0);opacity:0}
+.sec.lit::before{animation:sweep 1.8s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes sweep{0%{transform:scaleX(0);opacity:1}65%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.sec-l h2 .tc{display:inline-block;width:2px;height:.95em;margin-left:6px;background:var(--blue);vertical-align:-.1em;animation:blink 1.05s steps(1) infinite}
+.sec-l h2.done .tc{opacity:0;animation:none;transition:opacity .4s 1.5s}
+.portrait{will-change:transform}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+
+/* mobile sheet */
+.sheet{position:fixed;inset:0;z-index:30;background:#000;display:flex;flex-direction:column;justify-content:center;padding:0 28px;opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet a{font:500 26px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:18px 0;border-bottom:1px solid var(--line-soft)}
+.sheet button{position:absolute;top:22px;right:24px;background:none;border:0;color:var(--text);font:500 11px/1 var(--sans);letter-spacing:.2em;cursor:pointer}
+
+@media (max-width:1100px){
+  .sec .wrap{grid-template-columns:1fr;gap:32px}
+  .sec-l p{max-width:520px}
+  .stack{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:760px){
+  :root{--gut:20px}
+  .nav{display:none}.menu-btn{display:block}
+  .hero{padding:92px 0 56px;min-height:auto}
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .portrait{order:-1;justify-self:start;max-width:none}
+  .portrait .frame{aspect-ratio:5/4}
+  .portrait img{object-position:50% 25%}
+  h1{min-height:0}
+  .lede{font-size:16px}
+  .telemetry{grid-template-columns:1fr 1fr;row-gap:16px}
+  .telemetry div{border-right:0;margin-right:0;padding-right:0}
+  .ctas{flex-direction:column}
+  .btn{justify-content:center}
+  .sec{padding:64px 0}
+  .skills,.bots,.log{grid-template-columns:1fr}
+  .work{grid-template-columns:1fr;gap:0}
+  .preview{display:none}
+  .prow{grid-template-columns:72px 1fr auto;padding:14px 0;gap:4px 14px;color:var(--text)}
+  .prow::before{display:none}
+  .prow.on{padding-left:0}
+  .prow .th{display:block;grid-row:1/3;width:72px;height:72px;overflow:hidden;border:1px solid var(--line-soft);background:radial-gradient(120% 90% at 50% 40%,#13204a 0,#070b19 70%)}
+  .prow .th img{width:100%;height:100%;object-fit:cover}
+  .prow .th.vd{background:radial-gradient(120% 90% at 50% 40%,#3a2a52 0,#120b1c 70%)}
+  .prow .n{grid-column:2;font-size:17px;flex-wrap:wrap;gap:4px 10px}
+  .prow .d{grid-column:2;max-height:none;opacity:1;font-size:13px}
+  .prow .s{grid-column:3}
+  .prow .s .live{font-size:0;gap:0}
+  .stats .cell{padding:18px 14px}
+  .stats dd{font-size:26px}
+  .xs{grid-auto-columns:86%}
+  .xs-wrap::after{width:40px}
+  .bots .cell{grid-template-columns:64px 1fr auto;padding:18px}
+  .bots img{width:64px;height:64px}
+  .stack{grid-template-columns:repeat(3,1fr)}
+  .stack .cell{padding:18px 14px 14px}
+  .contact{padding:72px 0 32px}
+  .contact .wrap{grid-template-columns:1fr;gap:28px}
+  .legal{flex-direction:column;gap:10px}
+  .links a .v{font-size:11px;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.portrait .frame{opacity:1;transform:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar"><div class="wrap">
+  <a class="brand" href="#top"><img src="../../images/kappaemme-mark.svg" alt="">Kappaemme</a>
+  <nav class="nav" id="nav">
+    <a href="#work">Work</a>
+    <a href="#on-x">On X</a>
+    <a href="#skills">Skills</a>
+    <a href="#bots">Bots</a>
+    <a href="#stack">Stack</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
+</div></header>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <button id="closeBtn">Close</button>
+  <a href="#work">Work</a><a href="#on-x">On X</a><a href="#skills">Skills</a><a href="#bots">Bots</a><a href="#stack">Stack</a><a href="#contact">Contact</a>
+</div>
+
+<section class="hero" id="top">
+  <div class="scan" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <p class="path"><b>~/</b>kappaemme</p>
+      <h1><span id="typed" data-text="Francesco Mistero"></span><span class="cur"></span></h1>
+      <p class="lede"><strong>Computer Science student at Federico II.</strong> I build apps, websites and products, ship open-source projects, and when I'm not coding I'm tinkering with electronics.</p>
+      <div class="ctas">
+        <a class="btn" href="#work">See the work <span>↓</span></a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <figure class="portrait">
+      <div class="frame"><img src="../../images/me.jpg" alt="Francesco Mistero"></div>
+      <figcaption><span>@Kappaemmedev</span><span>Napoli · CS @ Federico II</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-l">
+      <h2>Work</h2><span class="count">03 products</span>
+      <p>Apps and sites I build and keep running.</p>
+      <a class="more" href="https://github.com/Kappaemme-git?tab=repositories" target="_blank" rel="noopener">all on GitHub ↗</a>
+    </div>
+    <div class="work">
+      <nav class="plist" id="plist">
+        <a class="prow rv on" data-i="0" data-url="apps.apple.com · Metodo ZAC" href="https://apps.apple.com/it/app/metodo-zac/id6800744272" target="_blank" rel="noopener">
+          <span class="th"><img src="../../images/metodo-zac-app-icon.jpg" alt="" loading="lazy"></span>
+          <span class="n">Metodo ZAC <small>iPhone app</small></span>
+          <span class="d">Coach-led workouts, progress tracking and check-ins.</span>
+          <span class="s"><span class="live">App Store</span><span class="ar">↗</span></span>
+        </a>
+        <a class="prow rv" data-i="1" data-url="metodozac.com" href="https://www.metodozac.com/" target="_blank" rel="noopener">
+          <span class="th"><img src="shots/metodozac-site.jpg" alt="" loading="lazy"></span>
+          <span class="n">Metodo ZAC <small>Website</small></span>
+          <span class="d">Coaching programs, client journeys and the digital home for Metodo ZAC.</span>
+          <span class="s"><span class="live">Live</span><span class="ar">↗</span></span>
+        </a>
+        <a class="prow rv" data-i="2" data-url="vibedesk.online" href="https://www.vibedesk.online/" target="_blank" rel="noopener">
+          <span class="th vd"><img src="../../images/vibedesk-icon.png" alt="" loading="lazy"></span>
+          <span class="n">VibeDesk <small>Web app</small></span>
+          <span class="d">A study and work companion, live on the web.</span>
+          <span class="s"><span class="live">Live</span><span class="ar">↗</span></span>
+        </a>
+      </nav>
+      <div class="preview rv" aria-hidden="true">
+        <div class="pv" id="pv"><span class="tick t1"></span><span class="tick t2"></span>
+          <figure class="icon on" data-i="0"><img src="../../images/metodo-zac-app-icon.jpg" alt=""></figure>
+          <figure class="web" data-i="1"><span class="wbar"><i></i><i></i><i></i><em>metodozac.com</em></span><img src="shots/metodozac-site.jpg" alt=""></figure>
+          <figure class="icon vd" data-i="2"><img src="../../images/vibedesk-icon.png" alt=""></figure>
+        </div>
+        <div class="pcap"><span id="pvUrl">apps.apple.com · Metodo ZAC</span><span id="pvIdx">1 / 3</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="on-x">
+  <div class="wrap">
+    <div class="sec-l">
+      <h2>On X</h2><span class="count">@Kappaemmedev</span>
+      <p>Five of my Codex skill demos, quoted by Greg. Each card opens the original post.</p>
+      <a class="more" href="https://x.com/Kappaemmedev" target="_blank" rel="noopener">follow the build ↗</a>
+      <div class="xs-nav"><button id="xsPrev" aria-label="Previous posts">←</button><button id="xsNext" aria-label="Next posts">→</button></div>
+    </div>
+    <div>
+      <p class="xline rv">Quote-posted <span>five times</span> by Greg Brockman, <span>OpenAI co&#8209;founder.</span></p>
+      <dl class="grid stats rv">
+        <div class="cell"><dt>Combined views</dt><dd><span class="cu" data-count="1.8" data-dec="1">1.8</span>M+</dd></div>
+        <div class="cell"><dt>Likes</dt><dd><span class="cu" data-count="10">10</span>K+</dd></div>
+        <div class="cell"><dt>Posts by Greg</dt><dd><span class="cu" data-count="5">5</span></dd></div>
+      </dl>
+      <div class="xs-wrap" id="xsWrap">
+        <div class="xs" id="xs">
+        <a class="xpost rv" href="https://x.com/gdb/status/2076686329686171666" target="_blank" rel="noopener">
+          <span class="xh"><img src="https://pbs.twimg.com/profile_images/1347621377503711233/bHg3ipfD_x96.jpg" alt="" loading="lazy"><span class="xn"><b>Greg Brockman <svg class="vf" viewBox="0 0 24 24" aria-label="Verified"><path fill="#1d9bf0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg></b><span>@gdb</span></span><svg class="xlogo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span>
+          <span class="xt">Codex for finding customers for your startup:</span>
+          <span class="xq"><span class="xh"><img src="../../images/me.jpg" alt="" loading="lazy"><span class="xn"><b>Kappaemme <svg class="vf" viewBox="0 0 24 24" aria-label="Verified"><path fill="#1d9bf0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg></b><span>@Kappaemmedev</span></span></span><p>CODEX SKILL THAT FINDS YOUR STARTUP'S FIRST CUSTOMERS!</p><small>First Customer Finder</small></span>
+          <span class="xm"><span><svg class="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.5 0 5.7 3.5 4.4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>3.7K</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V12M10 20V5M15 20v-9M20 20V9"/></svg>692K</span><em>View on X <span class="ar">↗</span></em></span>
+        </a>
+        <a class="xpost rv" href="https://x.com/gdb/status/2050972114077843772" target="_blank" rel="noopener">
+          <span class="xh"><img src="https://pbs.twimg.com/profile_images/1347621377503711233/bHg3ipfD_x96.jpg" alt="" loading="lazy"><span class="xn"><b>Greg Brockman <svg class="vf" viewBox="0 0 24 24" aria-label="Verified"><path fill="#1d9bf0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg></b><span>@gdb</span></span><svg class="xlogo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span>
+          <span class="xt">codex for startup ideas</span>
+          <span class="xq"><span class="xh"><img src="../../images/me.jpg" alt="" loading="lazy"><span class="xn"><b>Kappaemme <svg class="vf" viewBox="0 0 24 24" aria-label="Verified"><path fill="#1d9bf0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg></b><span>@Kappaemmedev</span></span></span><p>CODEX SKILL TO BRUTALLY TEST ANY STARTUP IDEA!</p><small>Startup Pressure Test</small></span>
+          <span class="xm"><span><svg class="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.5 0 5.7 3.5 4.4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>2.3K</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V12M10 20V5M15 20v-9M20 20V9"/></svg>395K</span><em>View on X <span class="ar">↗</span></em></span>
+        </a>
+        <a class="xpost rv" href="https://x.com/gdb/status/2055646916499714488" target="_blank" rel="noopener">
+          <span class="xh"><img src="https://pbs.twimg.com/profile_images/1347621377503711233/bHg3ipfD_x96.jpg" alt="" loading="lazy"><span class="xn"><b>Greg Brockman <svg class="vf" viewBox="0 0 24 24" aria-label="Verified"><path fill="#1d9bf0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg></b><span>@gdb</span></span><svg class="xlogo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span>
+          <span class="xt">codex for improving computational complexity</span>
+          <span class="xq"><span class="xh"><img src="../../images/me.jpg" alt="" loading="lazy"><span class="xn"><b>Kappaemme <svg class="vf" viewBox="0 0 24 24" aria-label="Verified"><path fill="#1d9bf0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg></b><span>@Kappaemmedev</span></span></span><p>CODEX SKILL THAT FINDS COMPLEXITY HOTSPOTS IN YOUR CODEBASE!</p><small>Complexity Optimizer</small></span>
+          <span class="xm"><span><svg class="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.5 0 5.7 3.5 4.4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>1.7K</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V12M10 20V5M15 20v-9M20 20V9"/></svg>331K</span><em>View on X <span class="ar">↗</span></em></span>
+        </a>
+        <a class="xpost rv" href="https://x.com/gdb/status/2055285857628676399" target="_blank" rel="noopener">
+          <span class="xh"><img src="https://pbs.twimg.com/profile_images/1347621377503711233/bHg3ipfD_x96.jpg" alt="" loading="lazy"><span class="xn"><b>Greg Brockman <svg class="vf" viewBox="0 0 24 24" aria-label="Verified"><path fill="#1d9bf0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg></b><span>@gdb</span></span><svg class="xlogo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span>
+          <span class="xt">codex for finding local businesses who may need help building a website:</span>
+          <span class="xq"><span class="xh"><img src="../../images/me.jpg" alt="" loading="lazy"><span class="xn"><b>Kappaemme <svg class="vf" viewBox="0 0 24 24" aria-label="Verified"><path fill="#1d9bf0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg></b><span>@Kappaemmedev</span></span></span><p>CODEX SKILL THAT TURNS LOCAL SEARCH INTO CLIENT LEADS!</p><small>Local Client Prospector</small></span>
+          <span class="xm"><span><svg class="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.5 0 5.7 3.5 4.4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>1.5K</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V12M10 20V5M15 20v-9M20 20V9"/></svg>292K</span><em>View on X <span class="ar">↗</span></em></span>
+        </a>
+        <a class="xpost rv" href="https://x.com/gdb/status/2084074129930772953" target="_blank" rel="noopener">
+          <span class="xh"><img src="https://pbs.twimg.com/profile_images/1347621377503711233/bHg3ipfD_x96.jpg" alt="" loading="lazy"><span class="xn"><b>Greg Brockman <svg class="vf" viewBox="0 0 24 24" aria-label="Verified"><path fill="#1d9bf0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg></b><span>@gdb</span></span><svg class="xlogo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span>
+          <span class="xt">codex for customer feedback → roadmap</span>
+          <span class="xq"><span class="xh"><img src="../../images/me.jpg" alt="" loading="lazy"><span class="xn"><b>Kappaemme <svg class="vf" viewBox="0 0 24 24" aria-label="Verified"><path fill="#1d9bf0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg></b><span>@Kappaemmedev</span></span></span><p>CODEX SKILL THAT TURNS CUSTOMER FEEDBACK INTO A ROADMAP!</p><small>Startup Feedback Engine</small></span>
+          <span class="xm"><span><svg class="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.5 0 5.7 3.5 4.4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>732</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V12M10 20V5M15 20v-9M20 20V9"/></svg>138K</span><em>View on X <span class="ar">↗</span></em></span>
+        </a>
+        </div>
+      </div>
+      <div class="xs-bar"><i id="xsBar"></i></div>
+      <p class="xs-hint">drag the cards around ↔</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="skills">
+  <div class="wrap">
+    <div class="sec-l">
+      <h2>Codex skills</h2><span class="count">10 · open source</span>
+      <p>The skills developers starred most, and the latest releases.</p>
+      <a class="more" href="../../skills/">all skills →</a>
+    </div>
+    <div class="grid skills rv">
+      <div class="cell">
+        <div class="col-h">Most starred</div>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/codex-first-customer-finder-skill" target="_blank" rel="noopener"><b>codex-first-customer-finder-skill</b><span>Find evidence-backed first customers and draft outreach.</span><i>★ 1k+<span class="ar">↗</span></i></a>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/codex-startup-pressure-test-skill" target="_blank" rel="noopener"><b>codex-startup-pressure-test-skill</b><span>Pressure-test startup ideas before building the MVP.</span><i>★ 900+<span class="ar">↗</span></i></a>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/codex-complexity-optimizer" target="_blank" rel="noopener"><b>codex-complexity-optimizer</b><span>Analyze code complexity and find safe performance wins.</span><i>★ 900+<span class="ar">↗</span></i></a>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/local-client-prospector-skill" target="_blank" rel="noopener"><b>local-client-prospector-skill</b><span>Find local businesses that need a better website.</span><i>★ 150+<span class="ar">↗</span></i></a>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/codex-bug-reproducer" target="_blank" rel="noopener"><b>codex-bug-reproducer</b><span>Reproduce bugs and prove fixes with regression evidence.</span><i>★ 70+<span class="ar">↗</span></i></a>
+      </div>
+      <div class="cell">
+        <div class="col-h">Recent releases</div>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/astra-ad-studio" target="_blank" rel="noopener"><b>astra-ad-studio</b><span>Finished ads, campaign variants and motion previews.</span><i><span class="ar">↗</span></i></a>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/codex-code-avengers" target="_blank" rel="noopener"><b>codex-code-avengers</b><span>Six review roles for evidence-backed code reviews.</span><i><span class="ar">↗</span></i></a>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/codex-dev-team" target="_blank" rel="noopener"><b>codex-dev-team</b><span>A five-role engineering workflow in Codex.</span><i><span class="ar">↗</span></i></a>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/startup-feedback-engine" target="_blank" rel="noopener"><b>startup-feedback-engine</b><span>Turn customer feedback into prioritized opportunities.</span><i><span class="ar">↗</span></i></a>
+        <a class="srow rv" href="https://github.com/Kappaemme-git/app-store-review-guardian" target="_blank" rel="noopener"><b>app-store-review-guardian</b><span>Audit an iOS app before App Store submission.</span><i><span class="ar">↗</span></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="bots">
+  <div class="wrap">
+    <div class="sec-l">
+      <h2>Grok bots</h2><span class="count">02 bots</span>
+      <p>Small bots I build and run inside Grok. Each one does one job.</p>
+      <a class="more" href="../../grok-bot/">meet the bots →</a>
+    </div>
+    <div class="grid bots">
+      <a class="cell rv" href="../../grok-bot/#bot-limit-coach"><img src="../../grok-bot/assets/limit-coach-animated.svg" alt=""><span><b>Limit Coach</b><span>Claude + Codex limits.</span></span><span class="ar">→</span></a>
+      <a class="cell rv" href="../../grok-bot/#bot-crankobot"><img src="../../grok-bot/assets/crankobot-animated.svg" alt=""><span><b>Crankobot</b><span>First Customer Finder.</span></span><span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="stack">
+  <div class="wrap">
+    <div class="sec-l">
+      <h2>Stack</h2><span class="count">12 tools</span>
+      <p>The languages, frameworks and services behind these projects.</p>
+    </div>
+    <div class="grid stack">
+      <div class="cell rv"><img src="logos/c.svg" alt=""><div><b>C</b><small>language</small></div></div>
+      <div class="cell rv"><img src="logos/java.svg" alt=""><div><b>Java</b><small>language</small></div></div>
+      <div class="cell rv"><img src="logos/javascript.svg" alt=""><div><b>JavaScript</b><small>language</small></div></div>
+      <div class="cell rv"><img src="logos/python.svg" alt=""><div><b>Python</b><small>language</small></div></div>
+      <div class="cell rv"><img src="logos/react.svg" alt=""><div><b>React</b><small>framework</small></div></div>
+      <div class="cell rv"><img src="logos/electron.svg" alt=""><div><b>Electron</b><small>framework</small></div></div>
+      <div class="cell inv rv"><img src="logos/github.svg" alt=""><div><b>GitHub</b><small>platform</small></div></div>
+      <div class="cell rv"><img src="logos/vscode.svg" alt=""><div><b>VS Code</b><small>editor</small></div></div>
+      <div class="cell rv"><img src="logos/firebase.svg" alt=""><div><b>Firebase</b><small>backend</small></div></div>
+      <div class="cell rv"><img src="logos/postgresql.svg" alt=""><div><b>PostgreSQL</b><small>database</small></div></div>
+      <div class="cell rv"><img src="logos/railway.svg" alt=""><div><b>Railway</b><small>deploy</small></div></div>
+      <div class="cell rv"><img src="logos/stripe.svg" alt=""><div><b>Stripe</b><small>payments</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="log">
+  <div class="wrap">
+    <div class="sec-l">
+      <h2>Log</h2><span class="count">2023 — now</span>
+      <p>Computer Science at Federico II, building in public since October 2025.</p>
+    </div>
+    <div class="grid log">
+      <div class="cell rv"><time>Oct 2025 — now</time><b>Indie hacker</b><p>Building in public. Shipped the Metodo ZAC app and site, ten Codex skills and two Grok bots.</p></div>
+      <div class="cell rv"><time>2024</time><b>Apple Foundation</b><p>Experience at the Apple Foundation program.</p></div>
+      <div class="cell rv"><time>2023 — now</time><b>Computer Science</b><p>Università degli Studi di Napoli Federico II. Algorithms, systems, databases, software engineering.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h3>Let's build<br>something.</h3>
+      <p class="lede">Open to collaborations, freelance work, or a good conversation about shipping.</p>
+    </div>
+    <nav class="links">
+      <a href="mailto:misterokappa12@gmail.com"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="m21.5 7-8.47 5.4a2 2 0 0 1-2.06 0L2.5 7"/></svg></span>Email <span class="v">misterokappa12@gmail.com ↗</span></a>
+      <a href="https://x.com/Kappaemmedev" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span>X <span class="v">@Kappaemmedev ↗</span></a>
+      <a href="https://github.com/Kappaemme-git" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></span>GitHub <span class="v">Kappaemme-git ↗</span></a>
+      <a href="coffee/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 2.5c-.8.9.8 1.8 0 3.2M12 2.5c-.8.9.8 1.8 0 3.2"/></svg></span>Buy me a coffee <span class="v">support the next build →</span></a>
+    </nav>
+    <div class="legal"><span>© 2026 Francesco Mistero</span><span>one commit at a time ▍</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // typed name
+  const el = document.getElementById('typed'), txt = el.dataset.text;
+  if (reduce) el.textContent = txt;
+  else { let i = 0; setTimeout(function step(){ el.textContent = txt.slice(0, ++i); if (i < txt.length) setTimeout(step, 55 + Math.random()*60); }, 700); }
+
+  // telemetry count-up
+  if (!reduce) document.querySelectorAll('.telemetry [data-count]').forEach(n => {
+    const end = +n.dataset.count, dec = +(n.dataset.dec || 0), t0 = performance.now() + 900;
+    n.textContent = (0).toFixed(dec);
+    (function tick(t){ const p = Math.min(Math.max((t - t0) / 1200, 0), 1), e = 1 - Math.pow(1 - p, 3);
+      n.textContent = (end * e).toFixed(dec); if (p < 1) requestAnimationFrame(tick); })(t0);
+  });
+
+  // bar background once past the top
+  const bar = document.getElementById('bar');
+  const onScroll = () => bar.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // caret scroll-spy
+  const links = [...document.querySelectorAll('#nav a')];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['work','on-x','skills','bots','stack','contact'].forEach(id => spy.observe(document.getElementById(id)));
+
+  // generic count-up, used by the hero and the On X stats
+  const countUp = (n, delay = 0) => {
+    const end = +n.dataset.count, dec = +(n.dataset.dec || 0), t0 = performance.now() + delay;
+    n.textContent = (0).toFixed(dec);
+    (function tick(t){ const p = Math.min(Math.max((t - t0) / 1300, 0), 1), e = 1 - Math.pow(1 - p, 3);
+      n.textContent = (end * e).toFixed(dec); if (p < 1) requestAnimationFrame(tick); })(t0);
+  };
+
+  // stagger siblings inside each grid/list
+  document.querySelectorAll('.grid, .plist, .skills .cell, .xs').forEach(g =>
+    [...g.children].filter(c => c.classList.contains('rv')).forEach((c, i) => c.style.transitionDelay = (i * 70) + 'ms'));
+
+  // section label typing + line draw + stats count-up, once per section
+  const secIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const sec = e.target; secIO.unobserve(sec); sec.classList.add('lit');
+    const h = sec.querySelector('.sec-l h2');
+    if (h && !reduce) {
+      const t = h.dataset.t; let i = 0; h.textContent = ''; const c = document.createElement('span'); c.className = 'tc';
+      const tx = document.createTextNode(''); h.append(tx, c);
+      (function step(){ tx.data = t.slice(0, ++i); if (i < t.length) setTimeout(step, 45 + Math.random()*45); else h.classList.add('done'); })();
+    }
+    if (!reduce) sec.querySelectorAll('.cu').forEach(n => countUp(n, 250));
+  }), { rootMargin: '0px 0px -20% 0px' });
+  document.querySelectorAll('.sec').forEach(sec => { const h = sec.querySelector('.sec-l h2'); if (h) h.dataset.t = h.textContent; secIO.observe(sec); });
+
+  // work: hover/focus switches the preview, and it cycles on its own until touched
+  const rows = [...document.querySelectorAll('.prow')], figs = [...document.querySelectorAll('#pv figure')];
+  const pvUrl = document.getElementById('pvUrl'), pvIdx = document.getElementById('pvIdx');
+  let cur = 0, timer = null, touched = false;
+  const show = i => {
+    if (i === cur && rows[i].classList.contains('on')) return;
+    cur = i;
+    rows.forEach((r, k) => r.classList.toggle('on', k === i));
+    figs.forEach((f, k) => f.classList.toggle('on', k === i));
+    pvUrl.textContent = rows[i].dataset.url; pvIdx.textContent = (i + 1) + ' / ' + rows.length;
+  };
+  rows.forEach((r, i) => { r.addEventListener('mouseenter', () => { touched = true; clearInterval(timer); show(i); }); r.addEventListener('focus', () => show(i)); });
+  document.getElementById('plist').addEventListener('mouseleave', () => { touched = false; start(); });
+  const start = () => { clearInterval(timer); if (!reduce && matchMedia('(min-width: 761px)').matches) timer = setInterval(() => { if (!touched) show((cur + 1) % rows.length); }, 3200); };
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : clearInterval(timer))).observe(document.getElementById('work'));
+
+  // X strip: arrows, progress bar, edge fade
+  const xs = document.getElementById('xs'), xw = document.getElementById('xsWrap'), xb = document.getElementById('xsBar');
+  const xp = document.getElementById('xsPrev'), xn = document.getElementById('xsNext');
+  const step = () => (xs.querySelector('.xpost')?.offsetWidth || 340);
+  const sync = () => {
+    const max = xs.scrollWidth - xs.clientWidth, r = max > 0 ? xs.scrollLeft / max : 1;
+    const vis = xs.clientWidth / xs.scrollWidth;
+    xb.style.width = (vis * 100) + '%'; xb.style.transform = `translateX(${r * (1 / vis - 1) * 100}%)`;
+    xp.disabled = xs.scrollLeft < 4; xn.disabled = xs.scrollLeft > max - 4; xw.classList.toggle('end', xs.scrollLeft > max - 4);
+  };
+  xp.onclick = () => xs.scrollBy({ left: -step(), behavior: 'smooth' });
+  xn.onclick = () => xs.scrollBy({ left: step(), behavior: 'smooth' });
+  xs.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+
+  // scattered cards: drag them around (wide screens only)
+  const wide = matchMedia('(min-width: 1101px)');
+  let topZ = 30;
+  xs.querySelectorAll('.xpost').forEach(card => {
+    let sx, sy, ox = 0, oy = 0, moved = false, down = false;
+    card.addEventListener('pointerdown', e => {
+      if (!wide.matches || e.button !== 0) return;
+      down = true; moved = false; sx = e.clientX; sy = e.clientY;
+      ox = parseFloat(card.style.getPropertyValue('--dx')) || 0; oy = parseFloat(card.style.getPropertyValue('--dy')) || 0;
+      card.setPointerCapture(e.pointerId);
+    });
+    card.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) > 5) { moved = true; card.classList.add('drag'); card.style.transitionDelay = '0ms'; card.style.zIndex = ++topZ; }
+      if (moved) { card.style.setProperty('--dx', (ox + dx) + 'px'); card.style.setProperty('--dy', (oy + dy) + 'px'); }
+    });
+    const up = () => { down = false; card.classList.remove('drag'); };
+    card.addEventListener('pointerup', up); card.addEventListener('pointercancel', up);
+    card.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } });
+    card.addEventListener('dragstart', e => e.preventDefault());
+    card.addEventListener('transitionend', () => { if (card.classList.contains('in')) card.style.transitionDelay = '0ms'; });
+    card.addEventListener('mouseenter', () => { if (wide.matches) card.style.zIndex = ++topZ; });
+  });
+
+  // gentle parallax on the portrait
+  const por = document.querySelector('.portrait');
+  if (!reduce) addEventListener('scroll', () => { if (scrollY < innerHeight) por.style.transform = `translateY(${scrollY * -0.08}px)`; }, { passive: true });
+
+  // reveal
+  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.rv').forEach(n => rv.observe(n));
+
+  // mobile sheet
+  const sheet = document.getElementById('sheet'), btn = document.getElementById('menuBtn');
+  const toggle = o => { sheet.classList.toggle('open', o); sheet.setAttribute('aria-hidden', !o); btn.setAttribute('aria-expanded', o); };
+  btn.onclick = () => toggle(true);
+  document.getElementById('closeBtn').onclick = () => toggle(false);
+  sheet.querySelectorAll('a').forEach(a => a.onclick = () => toggle(false));
+})();
+</script>
+</body>
+</html>

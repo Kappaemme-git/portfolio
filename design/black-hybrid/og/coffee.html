@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OG — coffee (black)</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;background:#000;overflow:hidden}
+.card{position:relative;width:1200px;height:630px;display:grid;grid-template-columns:1fr 360px;gap:56px;padding:64px;color:#e7e9ea;font-family:Geist,system-ui,sans-serif}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#2474f7 30%,transparent 70%)}
+.l{display:flex;flex-direction:column;min-width:0}
+.top{display:flex;align-items:center;gap:14px;font:500 15px/1 "Geist Mono",monospace;letter-spacing:.32em;text-transform:uppercase}
+.top img{height:20px}
+.path{margin-top:auto;font:400 20px/1 "Geist Mono",monospace;color:#71767b}
+.path i{font-style:normal;color:#2474f7}
+h1{margin-top:22px;font-weight:400;font-size:84px;line-height:.98;letter-spacing:.02em;text-transform:uppercase}
+h1 .c{display:inline-block;width:.09em;height:.82em;margin-left:.08em;background:#2474f7;vertical-align:-.04em}
+p{margin-top:30px;font-size:25px;line-height:1.4;color:#a5aaae;max-width:600px}
+p b{color:#e7e9ea;font-weight:500}
+.foot{margin-top:auto;padding-top:22px;border-top:1px solid #2f3336;display:flex;justify-content:space-between;font:400 16px/1 "Geist Mono",monospace;color:#71767b}
+.foot span:last-child{color:#e7e9ea}
+.ph{position:relative;align-self:stretch;border:1px solid #2f3336;background:radial-gradient(90% 70% at 50% 45%,#121a2e 0,#050505 70%);display:grid;place-items:center}
+.ph svg{width:190px;height:190px}
+.ph .lbl{position:absolute;left:28px;right:28px;bottom:54px;display:flex;justify-content:space-between;font:400 14px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#71767b}
+.ph .lbl b{font-weight:400;color:#e7e9ea}
+.ph .lbl b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#00ba7c;box-shadow:0 0 10px #00ba7c;margin-right:9px;vertical-align:1px}
+.tk{position:absolute;width:22px;height:22px;border:1.5px solid rgba(255,255,255,.8)}
+.t1{top:14px;left:14px;border-right:0;border-bottom:0}.t2{bottom:14px;right:14px;border-left:0;border-top:0}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="l">
+    <div class="top">Kappaemme</div>
+    <div class="path"><i>~/</i>coffee</div>
+    <h1>Support the<br>next build<span class="c"></span></h1>
+    <p><b>Buy me a coffee.</b> Every coffee goes into the next product, tool or experiment built in public.</p>
+    <div class="foot"><span>Francesco Mistero · @Kappaemmedev</span><span>kappaemme.dev/coffee</span></div>
+  </div>
+  <div class="ph"><span class="tk t1"></span><span class="tk t2"></span>
+    <svg viewBox="0 0 64 64" fill="none" stroke="#e7e9ea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2474f7"><path d="M24 20c-3-3 3-5 0-9"/><path d="M32 20c-3-3 3-5 0-9"/><path d="M40 20c-3-3 3-5 0-9"/></g><path d="M14 26h34v12a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14z"/><path d="M48 30h3a5 5 0 0 1 0 10h-3.5"/><path d="M10 57h44"/></svg>
+    <span class="lbl"><span>One coffee</span><b>Stripe</b></span></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OG — home (black)</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;background:#000;overflow:hidden}
+.card{position:relative;width:1200px;height:630px;display:grid;grid-template-columns:1fr;padding:64px 72px;color:#e7e9ea;font-family:Geist,system-ui,sans-serif}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#2474f7 30%,transparent 70%)}
+.l{display:flex;flex-direction:column;min-width:0}
+.top{display:flex;align-items:center;gap:14px;font:500 15px/1 "Geist Mono",monospace;letter-spacing:.32em;text-transform:uppercase}
+.top img{height:20px}
+.path{margin-top:auto;font:400 20px/1 "Geist Mono",monospace;color:#71767b}
+.path i{font-style:normal;color:#2474f7}
+h1{margin-top:22px;font-weight:400;font-size:112px;line-height:.95;letter-spacing:.02em;text-transform:uppercase}
+h1 .c{display:inline-block;width:.09em;height:.82em;margin-left:.08em;background:#2474f7;vertical-align:-.04em}
+p{margin-top:34px;font-size:32px;line-height:1.4;color:#a5aaae;max-width:600px}
+p b{color:#e7e9ea;font-weight:500}
+.foot{margin-top:auto;padding-top:22px;border-top:1px solid #2f3336;display:flex;justify-content:space-between;font:400 16px/1 "Geist Mono",monospace;color:#71767b}
+.foot span:last-child{color:#e7e9ea}
+.ph{position:relative;align-self:stretch;border:1px solid #2f3336;display:flex;flex-direction:column;padding:56px 28px 28px}
+.ph h3{font:400 13px/1 "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#71767b;padding:0 0 16px}
+.row{display:flex;align-items:center;gap:14px;padding:16px 0;border-top:1px solid #16181c}
+.row img{width:44px;height:44px;border-radius:22%;object-fit:cover;flex:none}
+.row b{flex:1;display:flex;flex-direction:column;gap:5px;font:500 18px/1.1 Geist,sans-serif;color:#e7e9ea}
+.row small{font:400 12px/1 "Geist Mono",monospace;letter-spacing:.06em;color:#71767b}
+.row i{font:400 12px/1 "Geist Mono",monospace;font-style:normal;color:#a5aaae;display:flex;align-items:center;gap:7px}
+.row i::before{content:"";width:7px;height:7px;border-radius:50%;background:#00ba7c;box-shadow:0 0 8px #00ba7c}
+.xs{margin-top:auto;padding-top:18px;border-top:1px solid #2f3336;display:flex;align-items:baseline;gap:12px}
+.xs b{font:400 40px/1 Geist,sans-serif;color:#e7e9ea;letter-spacing:-.01em}
+.xs span{font:400 12px/1.35 "Geist Mono",monospace;color:#71767b}
+.tk{position:absolute;width:22px;height:22px;border:1.5px solid rgba(255,255,255,.8)}
+.t1{top:14px;left:14px;border-right:0;border-bottom:0}.t2{bottom:14px;right:14px;border-left:0;border-top:0}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="l">
+    <div class="top">Kappaemme</div>
+    <div class="path"><i>~/</i>kappaemme</div>
+    <h1>Francesco<br>Mistero<span class="c"></span></h1>
+    <p><b>CS student</b> at Federico II.</p>
+    <div class="foot"><span>@Kappaemmedev · Napoli</span><span>kappaemme.dev</span></div>
+  </div>
+</div>
+</body>
+</html>
