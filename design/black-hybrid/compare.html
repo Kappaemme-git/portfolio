@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confronto — attuale vs black hybrid</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#111;color:#e7e9ea;font:500 12px/1 ui-monospace,"Geist Mono",monospace}
+.top{height:48px;display:flex;align-items:center;gap:18px;padding:0 18px;border-bottom:1px solid #2f3336}
+.top b{letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.top button{background:none;border:1px solid #2f3336;color:#71767b;padding:7px 12px;font:inherit;cursor:pointer}
+.top button.on{border-color:#e7e9ea;color:#e7e9ea}
+.top .sp{flex:1}
+.top a{color:#71767b}
+.panes{display:grid;grid-template-columns:1fr 1fr;height:calc(100% - 48px)}
+.pane{display:flex;flex-direction:column;min-width:0;border-right:1px solid #2f3336}
+.pane h2{font:inherit;color:#71767b;padding:10px 14px;letter-spacing:.1em;text-transform:uppercase}
+.pane h2 span{color:#e7e9ea}
+.stage{flex:1;position:relative;overflow:hidden;display:flex;justify-content:center}
+.stage iframe{border:0;background:#fff;transform-origin:top center;position:absolute;top:0}
+</style>
+</head>
+<body>
+<div class="top">
+  <b>Confronto</b>
+  <button data-mode="desktop" class="on">Desktop 1440</button>
+  <button data-mode="mobile">Mobile 390</button>
+  <span class="sp"></span>
+  <a href="index.html" target="_blank">apri il prototipo da solo ↗</a>
+</div>
+<div class="panes">
+  <div class="pane"><h2>Attuale — <span>main = kappaemme.dev</span></h2><div class="stage"><iframe id="a" title="Sito attuale"></iframe></div></div>
+  <div class="pane"><h2>Prototipo — <span>black hybrid</span></h2><div class="stage"><iframe id="b" src="index.html" title="Prototipo"></iframe></div></div>
+</div>
+<script>
+const sizes={desktop:[1440,900],mobile:[390,844]};let mode='desktop';
+function fit(){
+  const [w,h]=sizes[mode];
+  document.querySelectorAll('.stage').forEach(s=>{
+    const f=s.querySelector('iframe');
+    const sc=Math.min(1,s.clientWidth/w,mode==='mobile'?s.clientHeight/h:1);
+    f.style.width=w+'px';
+    f.style.height=(mode==='mobile'?h:s.clientHeight/sc)+'px';
+    f.style.transform=`scale(${sc})`;
+  });
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+  mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));fit();
+});
+addEventListener('resize',fit);fit();
+</script>
+<script>
+// kappaemme.dev refuses to be framed, so the left pane loads main served locally
+// (start it with: git archive main | tar -x -C /tmp/kp-main-live && python3 -m http.server 8766 -d /tmp/kp-main-live)
+document.getElementById('a').src = new URLSearchParams(location.search).get('current') || 'http://127.0.0.1:8766/';
+</script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kappaemme — black hybrid prototype</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="../../images/kappaemme-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --raise:#0a0a0a; --line:#2f3336; --line-soft:#16181c;
+  --text:#e7e9ea; --dim:#71767b; --faint:#4a4e52;
+  --blue:#2474f7; --live:#00ba7c;
+  --sans:"Geist",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+  --col:640px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block}
+::selection{background:var(--text);color:#000}
+.mono{font-family:var(--mono)}
+.caps{text-transform:uppercase;letter-spacing:.16em}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto;z-index:20;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.bar.solid{background:rgba(0,0,0,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line-soft)}
+.brand{display:flex;align-items:center;gap:12px;font:500 12px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase}
+.brand img{width:22px;height:22px;filter:invert(1)}
+.nav{display:flex;gap:30px}
+.nav a{position:relative;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);transition:color .2s;padding:6px 0}
+.nav a:hover,.nav a.on{color:var(--text)}
+.nav a.on::before{content:"";position:absolute;left:-11px;top:5px;width:2px;height:12px;background:var(--blue);animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.menu-btn{display:none;background:none;border:0;color:var(--text);font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;padding:8px 0}
+
+/* ---------- hero (SpaceX half) ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line-soft)}
+.hero-photo{position:absolute;inset:0;background:url("../../images/me.jpg") 100% 30%/auto 118% no-repeat;filter:grayscale(1) contrast(1.2) brightness(.45);
+  -webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 70%),linear-gradient(0deg,transparent 0,#000 40%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 30%,#000 70%);
+  opacity:0;animation:fadeIn 1.6s .2s ease forwards}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000 0,transparent 45%)}
+@keyframes fadeIn{to{opacity:1}}
+.scan{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(231,233,234,.7),transparent);box-shadow:0 0 18px rgba(231,233,234,.35);animation:scan 2.2s .15s cubic-bezier(.6,0,.2,1) forwards;opacity:0}
+@keyframes scan{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+.hero-in{position:relative;width:100%;padding:0 32px 88px;max-width:1440px;margin:0 auto}
+.path{font:400 12px/1 var(--mono);color:var(--dim);margin-bottom:22px}
+.path b{color:var(--blue);font-weight:400}
+h1{font:500 clamp(30px,4.4vw,60px)/1.02 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:1.02em}
+h1 .cur{display:inline-block;width:.09em;height:.82em;margin-left:.12em;background:var(--blue);vertical-align:-.04em;animation:blink 1.05s steps(1) infinite}
+.lede{max-width:520px;margin-top:22px;font-size:17px;line-height:1.55;color:#b9bdc0}
+.lede strong{color:var(--text);font-weight:500}
+.telemetry{display:flex;flex-wrap:wrap;gap:0;margin-top:34px;border-top:1px solid var(--line);max-width:760px}
+.telemetry div{padding:14px 28px 0 0;margin-right:28px;border-right:1px solid var(--line-soft)}
+.telemetry div:last-child{border-right:0}
+.telemetry dt{font:400 10.5px/1 var(--mono);color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+.telemetry dd{font:500 20px/1 var(--sans);margin-top:8px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.ctas{display:flex;gap:14px;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 26px;border:1px solid rgba(231,233,234,.85);font:500 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
+.btn:hover{background:var(--text);color:#000}
+.btn.ghost{border-color:var(--line);color:var(--dim)}
+.btn.ghost:hover{border-color:var(--text);color:var(--text);background:none}
+.down{position:absolute;right:32px;bottom:88px;font:400 10.5px/1 var(--mono);color:var(--dim);letter-spacing:.14em;writing-mode:vertical-rl;display:flex;align-items:center;gap:14px}
+.down::after{content:"";width:1px;height:56px;background:linear-gradient(var(--dim),transparent)}
+
+/* ---------- column (X half) ---------- */
+.col{max-width:var(--col);margin:0 auto;border-inline:1px solid var(--line-soft);min-height:100px}
+.sec{border-bottom:1px solid var(--line-soft)}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;padding:40px 24px 14px}
+.sec-h h2{font:500 11.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.sec-h span{font:400 11px/1 var(--mono);color:var(--dim)}
+.note{padding:0 24px 18px;color:var(--dim);font-size:14px}
+
+.row{position:relative;display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;padding:16px 24px;border-top:1px solid var(--line-soft);transition:background .2s}
+.row:hover{background:var(--raise)}
+.row .ic{width:40px;height:40px;border-radius:9px;overflow:hidden;background:#111;border:1px solid var(--line-soft);display:grid;place-items:center;font:500 13px/1 var(--mono);color:var(--dim)}
+.row .ic img{width:100%;height:100%;object-fit:cover}
+.row .t{min-width:0}
+.row .n{display:flex;align-items:baseline;gap:10px;font-weight:500;font-size:15px}
+.row .n small{font:400 10.5px/1 var(--mono);color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.row .d{color:var(--dim);font-size:14px;line-height:1.45;margin-top:3px}
+.row .m{font:400 12px/1 var(--mono);color:var(--dim);display:flex;align-items:center;gap:14px;white-space:nowrap}
+.row .ar{display:inline-block;transition:transform .2s,color .2s}
+.row:hover .ar{transform:translate(2px,-2px);color:var(--text)}
+.live{display:inline-flex;align-items:center;gap:6px}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--live);box-shadow:0 0 8px var(--live)}
+.row.tight{grid-template-columns:1fr auto;padding:14px 24px}
+.row.tight .n{font-family:var(--mono);font-weight:400;font-size:13.5px}
+
+/* on X feature */
+.feat{padding:22px 24px 24px;border-top:1px solid var(--line-soft)}
+.feat p{font-size:21px;line-height:1.35;font-weight:400;letter-spacing:-.01em}
+.feat p span{color:var(--dim)}
+.feat .nums{display:flex;gap:30px;margin-top:18px;font:400 12px/1 var(--mono);color:var(--dim)}
+.feat .nums b{color:var(--text);font-weight:500;font-size:15px;margin-right:6px}
+.post .n{font-family:var(--sans)!important;font-size:14.5px!important;font-weight:400!important}
+.post .n em{font-style:normal;color:var(--dim)}
+
+details summary{list-style:none;cursor:pointer;padding:14px 24px;border-top:1px solid var(--line-soft);font:400 12px/1 var(--mono);color:var(--dim);transition:color .2s}
+details summary::-webkit-details-marker{display:none}
+details summary:hover{color:var(--text)}
+details summary::before{content:"+ "}
+details[open] summary::before{content:"– "}
+
+.more{display:block;padding:16px 24px;border-top:1px solid var(--line-soft);font:400 12px/1 var(--mono);color:var(--dim);transition:color .2s}
+.more:hover{color:var(--text)}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:16px 24px;border-top:1px solid var(--line-soft)}
+.tl time{font:400 12px/1.7 var(--mono);color:var(--dim)}
+.tl b{font-weight:500}
+.tl p{color:var(--dim);font-size:14px;margin-top:2px}
+.stack{padding:16px 24px 22px;border-top:1px solid var(--line-soft);font:400 12.5px/2 var(--mono);color:var(--dim)}
+.stack i{font-style:normal;color:var(--faint);margin:0 2px}
+
+/* footer */
+.foot{padding:56px 24px 40px}
+.foot h3{font:500 clamp(22px,3.2vw,30px)/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.foot .lede{font-size:15px;margin-top:12px}
+.links{margin-top:28px;border-top:1px solid var(--line-soft)}
+.links a{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line-soft);font-size:14px;transition:padding .2s}
+.links a span{font:400 12px/1.6 var(--mono);color:var(--dim)}
+.links a:hover{padding-left:6px}
+.links a:hover span{color:var(--text)}
+.legal{display:flex;justify-content:space-between;margin-top:40px;font:400 11px/1 var(--mono);color:var(--faint)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}
+.rv.in{opacity:1;transform:none}
+
+/* mobile */
+.sheet{position:fixed;inset:0;z-index:30;background:#000;display:flex;flex-direction:column;justify-content:center;padding:0 28px;opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet a{font:500 26px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:18px 0;border-bottom:1px solid var(--line-soft)}
+.sheet button{position:absolute;top:20px;right:24px;background:none;border:0;color:var(--text);font:500 11px/1 var(--sans);letter-spacing:.2em;cursor:pointer}
+@media (max-width:760px){
+  .bar{padding:0 20px}
+  .nav{display:none}.menu-btn{display:block}
+  .hero-photo{background-position:62% 0;background-size:auto 78%;-webkit-mask-image:linear-gradient(0deg,transparent 38%,#000 75%);mask-image:linear-gradient(0deg,transparent 38%,#000 75%)}
+  .hero-in{padding:0 20px 56px}
+  .lede{font-size:16px}
+  .telemetry{display:grid;grid-template-columns:1fr 1fr;row-gap:16px}
+  .telemetry div{padding-right:0;margin-right:0;border-right:0}
+  .telemetry dd{font-size:17px}
+  .ctas{flex-direction:column;align-items:stretch}
+  .btn{justify-content:center}
+  .down{display:none}
+  .col{border-inline:0}
+  .sec-h,.note,.row,.feat,.tl,.stack,.more,details summary{padding-left:20px;padding-right:20px}
+  .row .m .hide-s{display:none}
+  .tl{grid-template-columns:1fr;gap:2px}
+  .feat p{font-size:19px}
+  .foot{padding:48px 20px 32px}
+  .legal{flex-direction:column;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero-photo{opacity:1}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#top"><img src="../../images/kappaemme-mark.svg" alt="">Kappaemme</a>
+  <nav class="nav" id="nav">
+    <a href="#work">Work</a>
+    <a href="#on-x">On X</a>
+    <a href="#skills">Skills</a>
+    <a href="#bots">Bots</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
+</header>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <button id="closeBtn">Close</button>
+  <a href="#work">Work</a><a href="#on-x">On X</a><a href="#skills">Skills</a><a href="#bots">Bots</a><a href="#contact">Contact</a>
+</div>
+
+<section class="hero" id="top">
+  <div class="hero-photo" aria-hidden="true"></div>
+  <div class="scan" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="path"><b>~/</b>kappaemme</p>
+    <h1><span id="typed" data-text="Francesco Mistero"></span><span class="cur"></span></h1>
+    <p class="lede"><strong>CS student at Federico II.</strong> I build iPhone apps, websites and open-source Codex skills, in public.</p>
+    <dl class="telemetry">
+      <div><dt>Building</dt><dd>T+ <span data-count="14">14</span> mo</dd></div>
+      <div><dt>Views on X</dt><dd><span data-count="1.8" data-dec="1">1.8</span>M+</dd></div>
+      <div><dt>Skills</dt><dd><span data-count="10">10</span></dd></div>
+      <div><dt>Products live</dt><dd><span data-count="5">5</span></dd></div>
+    </dl>
+    <div class="ctas">
+      <a class="btn" href="#work">See the work <span>↓</span></a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <span class="down">SCROLL</span>
+</section>
+
+<main class="col" id="main">
+
+  <section class="sec" id="work">
+    <div class="sec-h"><h2>Work</h2><span>05</span></div>
+    <a class="row rv" href="https://apps.apple.com/it/app/metodo-zac/id6800744272" target="_blank" rel="noopener">
+      <span class="ic"><img src="../../images/metodo-zac-app-icon.jpg" alt=""></span>
+      <span class="t"><span class="n">Metodo ZAC <small>iPhone app</small></span><span class="d">Coach-led workouts, progress tracking and check-ins.</span></span>
+      <span class="m"><span class="live hide-s">Live</span><span class="ar">↗</span></span>
+    </a>
+    <a class="row rv" href="https://www.vibedesk.online/" target="_blank" rel="noopener">
+      <span class="ic"><img src="../../images/vibedesk-icon.png" alt=""></span>
+      <span class="t"><span class="n">VibeDesk <small>Web app</small></span><span class="d">A study and work companion I am currently building.</span></span>
+      <span class="m"><span class="hide-s">Building</span><span class="ar">↗</span></span>
+    </a>
+    <a class="row rv" href="https://www.pocketflow.online/" target="_blank" rel="noopener">
+      <span class="ic"><img src="../../images/pocketflow-icon.svg" alt=""></span>
+      <span class="t"><span class="n">pocketflow <small>App</small></span><span class="d">Minimal widget app for deep focus — tasks, timer and music.</span></span>
+      <span class="m"><span class="live hide-s">Live</span><span class="ar">↗</span></span>
+    </a>
+    <a class="row rv" href="https://www.metodozac.com/" target="_blank" rel="noopener">
+      <span class="ic">mz</span>
+      <span class="t"><span class="n">metodo ZAC <small>Website</small></span><span class="d">Coaching programs, client journeys and the digital home for Metodo ZAC.</span></span>
+      <span class="m"><span class="live hide-s">Live</span><span class="ar">↗</span></span>
+    </a>
+    <a class="row rv" href="https://www.glorydraw.online/" target="_blank" rel="noopener">
+      <span class="ic">gd</span>
+      <span class="t"><span class="n">glorydraw <small>Web app</small></span><span class="d">Fantasy football app for drafting a World Cup dream team.</span></span>
+      <span class="m"><span class="live hide-s">Live</span><span class="ar">↗</span></span>
+    </a>
+  </section>
+
+  <section class="sec" id="on-x">
+    <div class="sec-h"><h2>On X</h2><span>@Kappaemmedev</span></div>
+    <div class="feat rv">
+      <p>Quote-posted <span>five times</span> by Greg Brockman, OpenAI co-founder.</p>
+      <div class="nums"><span><b>1.8M+</b>views</span><span><b>10K+</b>likes</span><span><b>5</b>posts</span></div>
+    </div>
+    <details>
+      <summary>show the five posts</summary>
+      <a class="row tight post" href="https://x.com/gdb/status/2076686329686171666" target="_blank" rel="noopener"><span class="t"><span class="n">Codex for finding customers for your startup <em>— First Customer Finder</em></span></span><span class="m"><span class="hide-s">692K views</span><span class="ar">↗</span></span></a>
+      <a class="row tight post" href="https://x.com/gdb/status/2050972114077843772" target="_blank" rel="noopener"><span class="t"><span class="n">codex for startup ideas <em>— Startup Pressure Test</em></span></span><span class="m"><span class="hide-s">395K views</span><span class="ar">↗</span></span></a>
+      <a class="row tight post" href="https://x.com/gdb/status/2055646916499714488" target="_blank" rel="noopener"><span class="t"><span class="n">codex for improving computational complexity <em>— Complexity Optimizer</em></span></span><span class="m"><span class="hide-s">331K views</span><span class="ar">↗</span></span></a>
+      <a class="row tight post" href="https://x.com/gdb/status/2055285857628676399" target="_blank" rel="noopener"><span class="t"><span class="n">codex for finding local businesses who may need a website <em>— Local Client Prospector</em></span></span><span class="m"><span class="hide-s">292K views</span><span class="ar">↗</span></span></a>
+      <a class="row tight post" href="https://x.com/gdb/status/2084074129930772953" target="_blank" rel="noopener"><span class="t"><span class="n">codex for customer feedback → roadmap <em>— Startup Feedback Engine</em></span></span><span class="m"><span class="hide-s">138K views</span><span class="ar">↗</span></span></a>
+    </details>
+  </section>
+
+  <section class="sec" id="skills">
+    <div class="sec-h"><h2>Codex skills</h2><span>open source · 10</span></div>
+    <a class="row tight rv" href="https://github.com/Kappaemme-git/codex-first-customer-finder-skill" target="_blank" rel="noopener"><span class="t"><span class="n">codex-first-customer-finder-skill</span><span class="d">Find evidence-backed first customers and draft outreach.</span></span><span class="m">★ 1k+<span class="ar">↗</span></span></a>
+    <a class="row tight rv" href="https://github.com/Kappaemme-git/codex-startup-pressure-test-skill" target="_blank" rel="noopener"><span class="t"><span class="n">codex-startup-pressure-test-skill</span><span class="d">Pressure-test startup ideas before building the MVP.</span></span><span class="m">★ 900+<span class="ar">↗</span></span></a>
+    <a class="row tight rv" href="https://github.com/Kappaemme-git/codex-complexity-optimizer" target="_blank" rel="noopener"><span class="t"><span class="n">codex-complexity-optimizer</span><span class="d">Analyze code complexity and find safe performance wins.</span></span><span class="m">★ 900+<span class="ar">↗</span></span></a>
+    <a class="row tight rv" href="https://github.com/Kappaemme-git/local-client-prospector-skill" target="_blank" rel="noopener"><span class="t"><span class="n">local-client-prospector-skill</span><span class="d">Find and qualify local businesses that need a better website.</span></span><span class="m">★ 150+<span class="ar">↗</span></span></a>
+    <a class="row tight rv" href="https://github.com/Kappaemme-git/codex-bug-reproducer" target="_blank" rel="noopener"><span class="t"><span class="n">codex-bug-reproducer</span><span class="d">Reproduce bugs and prove fixes with regression evidence.</span></span><span class="m">★ 70+<span class="ar">↗</span></span></a>
+    <details>
+      <summary>5 recent releases</summary>
+      <a class="row tight" href="https://github.com/Kappaemme-git/astra-ad-studio" target="_blank" rel="noopener"><span class="t"><span class="n">astra-ad-studio</span><span class="d">Finished ads, campaign variants and motion previews inside Codex.</span></span><span class="m"><span class="ar">↗</span></span></a>
+      <a class="row tight" href="https://github.com/Kappaemme-git/codex-code-avengers" target="_blank" rel="noopener"><span class="t"><span class="n">codex-code-avengers</span><span class="d">Six review roles for evidence-backed code reviews.</span></span><span class="m"><span class="ar">↗</span></span></a>
+      <a class="row tight" href="https://github.com/Kappaemme-git/codex-dev-team" target="_blank" rel="noopener"><span class="t"><span class="n">codex-dev-team</span><span class="d">A five-role collaborative engineering workflow in Codex.</span></span><span class="m"><span class="ar">↗</span></span></a>
+      <a class="row tight" href="https://github.com/Kappaemme-git/startup-feedback-engine" target="_blank" rel="noopener"><span class="t"><span class="n">startup-feedback-engine</span><span class="d">Turn customer feedback into prioritized opportunities.</span></span><span class="m"><span class="ar">↗</span></span></a>
+      <a class="row tight" href="https://github.com/Kappaemme-git/app-store-review-guardian" target="_blank" rel="noopener"><span class="t"><span class="n">app-store-review-guardian</span><span class="d">Audit an iOS app before App Store submission.</span></span><span class="m"><span class="ar">↗</span></span></a>
+    </details>
+    <a class="more" href="../../skills/">all skills →</a>
+  </section>
+
+  <section class="sec" id="bots">
+    <div class="sec-h"><h2>Grok bots</h2><span>02</span></div>
+    <a class="row rv" href="../../grok-bot/#bot-limit-coach">
+      <span class="ic"><img src="../../grok-bot/assets/limit-coach-animated.svg" alt=""></span>
+      <span class="t"><span class="n">Limit Coach</span><span class="d">Keeps an eye on your Claude and Codex limits.</span></span>
+      <span class="m"><span class="ar">→</span></span>
+    </a>
+    <a class="row rv" href="../../grok-bot/#bot-crankobot">
+      <span class="ic"><img src="../../grok-bot/assets/crankobot-animated.svg" alt=""></span>
+      <span class="t"><span class="n">Crankobot</span><span class="d">First Customer Finder, as a bot.</span></span>
+      <span class="m"><span class="ar">→</span></span>
+    </a>
+  </section>
+
+  <section class="sec" id="log">
+    <div class="sec-h"><h2>Log</h2><span>2023 — now</span></div>
+    <div class="tl rv"><time>Oct 2025 — now</time><div><b>Indie hacker, building in public</b><p>Shipped Metodo ZAC, ten Codex skills and two Grok bots.</p></div></div>
+    <div class="tl rv"><time>2024</time><div><b>Apple Foundation</b><p>Foundation program experience.</p></div></div>
+    <div class="tl rv"><time>2023 — now</time><div><b>Computer Science, Federico II</b><p>Algorithms, systems, databases, software engineering.</p></div></div>
+    <div class="stack rv">C <i>/</i> Java <i>/</i> JavaScript <i>/</i> Python <i>/</i> React <i>/</i> Electron <i>/</i> Firebase <i>/</i> PostgreSQL <i>/</i> Railway <i>/</i> Stripe</div>
+  </section>
+
+  <footer class="foot" id="contact">
+    <h3>Let's build something.</h3>
+    <p class="lede">Open to collaborations, freelance work, or a good conversation about shipping.</p>
+    <nav class="links">
+      <a href="mailto:misterokappa12@gmail.com">Email <span>misterokappa12@gmail.com ↗</span></a>
+      <a href="https://x.com/Kappaemmedev" target="_blank" rel="noopener">X <span>@Kappaemmedev ↗</span></a>
+      <a href="https://github.com/Kappaemme-git" target="_blank" rel="noopener">GitHub <span>Kappaemme-git ↗</span></a>
+      <a href="../../coffee/">Buy me a coffee <span>support the next build →</span></a>
+    </nav>
+    <div class="legal"><span>© 2026 Francesco Mistero</span><span>one commit at a time ▍</span></div>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // typed name
+  const el = document.getElementById('typed'), txt = el.dataset.text;
+  if (reduce) el.textContent = txt;
+  else { let i = 0; setTimeout(function step(){ el.textContent = txt.slice(0, ++i); if (i < txt.length) setTimeout(step, 55 + Math.random()*60); }, 700); }
+
+  // telemetry count-up
+  if (!reduce) document.querySelectorAll('[data-count]').forEach(n => {
+    const end = +n.dataset.count, dec = +(n.dataset.dec || 0), t0 = performance.now() + 900;
+    n.textContent = (0).toFixed(dec);
+    (function tick(t){ const p = Math.min(Math.max((t - t0) / 1200, 0), 1), e = 1 - Math.pow(1 - p, 3);
+      n.textContent = (end * e).toFixed(dec); if (p < 1) requestAnimationFrame(tick); })(t0);
+  });
+
+  // bar background after hero
+  const bar = document.getElementById('bar');
+  const onScroll = () => bar.classList.toggle('solid', scrollY > innerHeight * .6);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // caret scroll-spy
+  const links = [...document.querySelectorAll('#nav a')];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['work','on-x','skills','bots','contact'].forEach(id => spy.observe(document.getElementById(id)));
+
+  // reveal
+  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach(n => rv.observe(n));
+
+  // mobile sheet
+  const sheet = document.getElementById('sheet'), btn = document.getElementById('menuBtn');
+  const toggle = o => { sheet.classList.toggle('open', o); sheet.setAttribute('aria-hidden', !o); btn.setAttribute('aria-expanded', o); };
+  btn.onclick = () => toggle(true);
+  document.getElementById('closeBtn').onclick = () => toggle(false);
+  sheet.querySelectorAll('a').forEach(a => a.onclick = () => toggle(false));
+})();
+</script>
+</body>
+</html>
