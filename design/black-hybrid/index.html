@@ -227,6 +227,27 @@ a.cell:hover .ar{transform:translate(2px,-2px);color:var(--text)}
 .links a:hover .v{color:var(--text)}
 .legal{grid-column:1/-1;display:flex;justify-content:space-between;margin-top:48px;font:400 11px/1 var(--mono);color:var(--faint)}
 
+/* on x — scattered cards on wide screens */
+@media (min-width:1101px){
+  .xs-wrap{margin-top:56px}
+  .xs-wrap::after,.xs-bar,.xs-nav{display:none}
+  .xs{display:block;position:relative;height:700px;overflow:visible;border:0}
+  .xpost{position:absolute;width:min(360px,30%);left:var(--l);top:var(--t);background:#000;border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.6);
+    --dx:0px;--dy:0px;transform:translate(var(--dx),var(--dy)) rotate(var(--r));cursor:grab;user-select:none;touch-action:none;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s,opacity .6s ease}
+  .xpost.rv{opacity:0;transform:translate(calc(var(--sx) + var(--dx)),calc(var(--sy) + var(--dy))) rotate(0deg) scale(.9)}
+  .xpost.rv.in{opacity:1;transform:translate(var(--dx),var(--dy)) rotate(var(--r));transition-duration:.9s}
+  .xpost:hover,.xpost.drag{z-index:20;border-color:#4a4e52;box-shadow:0 40px 90px rgba(0,0,0,.85),0 0 0 1px #2f3336;transform:translate(var(--dx),calc(var(--dy) - 8px)) rotate(0deg) scale(1.03)!important;background:#050505}
+  .xpost.drag{cursor:grabbing;transition:box-shadow .3s,border-color .3s!important}
+  .xpost:nth-child(1){--l:0%;--t:10px;--r:-4deg;--sx:150%;--sy:200px;z-index:1}
+  .xpost:nth-child(2){--l:35%;--t:40px;--r:2.5deg;--sx:20%;--sy:180px;z-index:2}
+  .xpost:nth-child(3){--l:70%;--t:0px;--r:-2deg;--sx:-110%;--sy:210px;z-index:3}
+  .xpost:nth-child(4){--l:13%;--t:300px;--r:3deg;--sx:100%;--sy:-120px;z-index:4}
+  .xpost:nth-child(5){--l:53%;--t:320px;--r:-3deg;--sx:-30%;--sy:-140px;z-index:5}
+  .xs-hint{display:block}
+}
+.xs-hint{display:none;margin-top:18px;font:400 11px/1 var(--mono);color:var(--faint)}
+
 /* section line draw + typed labels */
 .sec{position:relative}
 .sec::before{content:"";position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(231,233,234,.55) 30%,rgba(36,116,247,.8) 50%,rgba(231,233,234,.55) 70%,transparent);transform:scaleX(0);opacity:0}
@@ -430,6 +451,7 @@ a.cell:hover .ar{transform:translate(2px,-2px);color:var(--text)}
         </div>
       </div>
       <div class="xs-bar"><i id="xsBar"></i></div>
+      <p class="xs-hint">drag the cards around ↔</p>
     </div>
   </div>
 </section>
@@ -613,6 +635,31 @@ a.cell:hover .ar{transform:translate(2px,-2px);color:var(--text)}
   xp.onclick = () => xs.scrollBy({ left: -step(), behavior: 'smooth' });
   xn.onclick = () => xs.scrollBy({ left: step(), behavior: 'smooth' });
   xs.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+
+  // scattered cards: drag them around (wide screens only)
+  const wide = matchMedia('(min-width: 1101px)');
+  let topZ = 30;
+  xs.querySelectorAll('.xpost').forEach(card => {
+    let sx, sy, ox = 0, oy = 0, moved = false, down = false;
+    card.addEventListener('pointerdown', e => {
+      if (!wide.matches || e.button !== 0) return;
+      down = true; moved = false; sx = e.clientX; sy = e.clientY;
+      ox = parseFloat(card.style.getPropertyValue('--dx')) || 0; oy = parseFloat(card.style.getPropertyValue('--dy')) || 0;
+      card.setPointerCapture(e.pointerId);
+    });
+    card.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) > 5) { moved = true; card.classList.add('drag'); card.style.transitionDelay = '0ms'; card.style.zIndex = ++topZ; }
+      if (moved) { card.style.setProperty('--dx', (ox + dx) + 'px'); card.style.setProperty('--dy', (oy + dy) + 'px'); }
+    });
+    const up = () => { down = false; card.classList.remove('drag'); };
+    card.addEventListener('pointerup', up); card.addEventListener('pointercancel', up);
+    card.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } });
+    card.addEventListener('dragstart', e => e.preventDefault());
+    card.addEventListener('transitionend', () => { if (card.classList.contains('in')) card.style.transitionDelay = '0ms'; });
+    card.addEventListener('mouseenter', () => { if (wide.matches) card.style.zIndex = ++topZ; });
+  });
 
   // gentle parallax on the portrait
   const por = document.querySelector('.portrait');
