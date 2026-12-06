@@ -21,7 +21,11 @@ p b{color:#e7e9ea;font-weight:500}
 .foot{margin-top:auto;padding-top:22px;border-top:1px solid #2f3336;display:flex;justify-content:space-between;font:400 16px/1 "Geist Mono",monospace;color:#71767b}
 .foot span:last-child{color:#e7e9ea}
 .ph{position:relative;align-self:stretch;border:1px solid #2f3336;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.ph{background:radial-gradient(90% 70% at 50% 45%,#121a2e 0,#050505 70%);display:grid;place-items:center}
+.ph svg{width:230px}
+.ph .lbl{position:absolute;left:28px;right:28px;bottom:54px;display:flex;justify-content:space-between;font:400 14px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#71767b}
+.ph .lbl b{font-weight:400;color:#e7e9ea}
+.ph .lbl b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#00ba7c;box-shadow:0 0 10px #00ba7c;margin-right:9px;vertical-align:1px}
 .tk{position:absolute;width:22px;height:22px;border:1.5px solid rgba(255,255,255,.8)}
 .t1{top:14px;left:14px;border-right:0;border-bottom:0}.t2{bottom:14px;right:14px;border-left:0;border-top:0}
 </style>
@@ -35,7 +39,7 @@ p b{color:#e7e9ea;font-weight:500}
     <p><b>CS student at Federico II.</b> Apps, websites and products, open-source tools and a soft spot for electronics.</p>
     <div class="foot"><span>@Kappaemmedev · Napoli</span><span>kappaemme.dev</span></div>
   </div>
-  <div class="ph"><img src="../../../images/me.jpg" alt=""><span class="tk t1"></span><span class="tk t2"></span></div>
+  <div class="ph"><svg viewBox="0 0 96 56" fill="none"><g stroke="#e7e9ea" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"><path d="M8 8v32M30 8 10 24l20 16"/><path d="M42 40V8l17 20L76 8v32"/></g><rect x="84" y="28" width="6" height="14" fill="#2474f7"/></svg><span class="lbl"><span>apps · sites · oss</span><b>shipping</b></span><span class="tk t1"></span><span class="tk t2"></span></div>
 </div>
 </body>
 </html>
