@@ -112,6 +112,11 @@ a.cell:hover .ar{transform:translate(2px,-2px);color:var(--text)}
 
 /* work */
 /* work — list + live preview */
+#work{--dim:#91999e}
+@media(min-width:761px) and (max-width:1230px){
+  #work .prow .n{flex-wrap:wrap;gap:3px 10px;font-size:18px}
+  #work .prow .n small{white-space:nowrap}
+}
 .work{display:grid;grid-template-columns:1fr minmax(0,1.05fr);gap:40px;align-items:start}
 .plist{border-top:1px solid var(--line-soft)}
 .prow{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:22px 4px 22px 18px;border-bottom:1px solid var(--line-soft);color:var(--dim);transition:color .3s,padding .35s cubic-bezier(.2,.7,.2,1)}
@@ -121,7 +126,7 @@ a.cell:hover .ar{transform:translate(2px,-2px);color:var(--text)}
 .prow .n{display:flex;align-items:baseline;gap:12px;font-size:21px;font-weight:500;letter-spacing:-.01em}
 .prow .n small{font:400 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .prow .d{grid-column:1;font-size:14px;color:var(--dim);line-height:1.45;max-height:0;opacity:0;overflow:hidden;transition:max-height .4s ease,opacity .3s ease}
-.prow.on .d{max-height:60px;opacity:1}
+.prow.on .d{max-height:110px;opacity:1}
 .prow .s{grid-row:1/3;grid-column:2;align-self:center;display:flex;gap:14px;align-items:center;font:400 11.5px/1 var(--mono);color:var(--dim)}
 .prow .ar{transition:transform .25s,color .25s}
 .prow.on .ar{transform:translate(3px,-3px);color:var(--text)}
@@ -131,6 +136,10 @@ a.cell:hover .ar{transform:translate(2px,-2px);color:var(--text)}
 .pv figure{position:absolute;inset:0;opacity:0;clip-path:inset(0 0 100% 0);transform:scale(1.06);transition:opacity .5s ease,clip-path .7s cubic-bezier(.7,0,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .pv figure.on{opacity:1;clip-path:inset(0 0 0 0);transform:none}
 .pv img{width:100%;height:100%;object-fit:cover}
+.pv .tiko{display:flex;align-items:center;justify-content:center;gap:4%;background:linear-gradient(165deg,#c7f7f5,#02bcc6)}
+.pv .tiko img{height:86%;width:auto;border:3px solid #101619;border-radius:16% / 7.5%;box-shadow:0 0 0 1px #888,0 12px 20px #00586155}
+.pv .tiko img:first-child{height:96%;order:1}
+.pv .tiko img:last-child{order:2}
 .pv .icon{display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#13204a 0,#070b19 70%)}
 .pv .vd{background:radial-gradient(120% 90% at 50% 40%,#3a2a52 0,#120b1c 70%)}
 .pv .icon img{width:30%;height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 30px 60px rgba(0,0,0,.55)}
@@ -312,9 +321,11 @@ a.cell:hover .ar{transform:translate(2px,-2px);color:var(--text)}
   .prow.on{padding-left:0}
   .prow .th{display:block;grid-row:1/3;width:72px;height:72px;overflow:hidden;border:1px solid var(--line-soft);background:radial-gradient(120% 90% at 50% 40%,#13204a 0,#070b19 70%)}
   .prow .th img{width:100%;height:100%;object-fit:cover}
+  .prow .th.tiko{border-radius:22%}
+  .prow .th.site img{object-position:77% center}
   .prow .th.vd{background:radial-gradient(120% 90% at 50% 40%,#3a2a52 0,#120b1c 70%)}
   .prow .n{grid-column:2;font-size:17px;flex-wrap:wrap;gap:4px 10px}
-  .prow .d{grid-column:2;max-height:none;opacity:1;font-size:13px}
+  .prow .d,.prow.on .d{grid-column:2;max-height:none;opacity:1;font-size:13px}
   .prow .s{grid-column:3}
   .prow .s .live{font-size:0;gap:0}
   .stats .cell{padding:18px 14px}
@@ -375,25 +386,37 @@ a.cell:hover .ar{transform:translate(2px,-2px);color:var(--text)}
 <section class="sec" id="work">
   <div class="wrap">
     <div class="sec-l">
-      <h2>Work</h2><span class="count">03 products</span>
-      <p>Apps and sites I build and keep running.</p>
+      <h2>Work</h2><span class="count">05 projects</span>
+      <p>Apps and websites I’ve designed and built.</p>
       <a class="more" href="https://github.com/Kappaemme-git?tab=repositories" target="_blank" rel="noopener">all on GitHub ↗</a>
     </div>
     <div class="work">
-      <nav class="plist" id="plist">
-        <a class="prow rv on" data-i="0" data-url="apps.apple.com · Metodo ZAC" href="https://apps.apple.com/it/app/metodo-zac/id6800744272" target="_blank" rel="noopener">
+      <nav class="plist" id="plist" aria-label="Projects">
+        <a class="prow rv on" data-i="0" data-url="Tiko · iPhone app" href="tiko/">
+          <span class="th tiko"><img src="images/tiko/icon.png" alt="" loading="lazy"></span>
+          <span class="n">Tiko <small>iPhone app</small></span>
+          <span class="d">Track renewals and plan what to cut.</span>
+          <span class="s">Tour <span class="ar">→</span></span>
+        </a>
+        <a class="prow rv" data-i="1" data-url="hitiko.online" href="https://hitiko.online/" target="_blank" rel="noopener">
+          <span class="th site"><img src="images/tiko/site.jpg" alt="" loading="lazy"></span>
+          <span class="n">Tiko <small>Website</small></span>
+          <span class="d">Try Tiko on a virtual iPhone.</span>
+          <span class="s"><span class="live">Live</span><span class="ar">↗</span></span>
+        </a>
+        <a class="prow rv" data-i="2" data-url="apps.apple.com · Metodo ZAC" href="https://apps.apple.com/it/app/metodo-zac/id6800744272" target="_blank" rel="noopener">
           <span class="th"><img src="images/metodo-zac-app-icon.jpg" alt="" loading="lazy"></span>
           <span class="n">Metodo ZAC <small>iPhone app</small></span>
           <span class="d">Coach-led workouts, progress tracking and check-ins.</span>
           <span class="s"><span class="live">App Store</span><span class="ar">↗</span></span>
         </a>
-        <a class="prow rv" data-i="1" data-url="metodozac.com" href="https://www.metodozac.com/" target="_blank" rel="noopener">
+        <a class="prow rv" data-i="3" data-url="metodozac.com" href="https://www.metodozac.com/" target="_blank" rel="noopener">
           <span class="th"><img src="images/metodozac-site.jpg" alt="" loading="lazy"></span>
           <span class="n">Metodo ZAC <small>Website</small></span>
           <span class="d">Coaching programs, client journeys and the digital home for Metodo ZAC.</span>
           <span class="s"><span class="live">Live</span><span class="ar">↗</span></span>
         </a>
-        <a class="prow rv" data-i="2" data-url="vibedesk.online" href="https://www.vibedesk.online/" target="_blank" rel="noopener">
+        <a class="prow rv" data-i="4" data-url="vibedesk.online" href="https://www.vibedesk.online/" target="_blank" rel="noopener">
           <span class="th vd"><img src="images/vibedesk-icon.png" alt="" loading="lazy"></span>
           <span class="n">VibeDesk <small>Web app</small></span>
           <span class="d">A study and work companion, live on the web.</span>
@@ -402,11 +425,17 @@ a.cell:hover .ar{transform:translate(2px,-2px);color:var(--text)}
       </nav>
       <div class="preview rv" aria-hidden="true">
         <div class="pv" id="pv"><span class="tick t1"></span><span class="tick t2"></span>
-          <figure class="icon on" data-i="0"><img src="images/metodo-zac-app-icon.jpg" alt=""></figure>
-          <figure class="web" data-i="1"><span class="wbar"><i></i><i></i><i></i><em>metodozac.com</em></span><img src="images/metodozac-site.jpg" alt=""></figure>
-          <figure class="icon vd" data-i="2"><img src="images/vibedesk-icon.png" alt=""></figure>
+          <figure class="tiko on" data-i="0">
+            <img src="images/tiko/home.webp" alt="" loading="lazy">
+            <img src="images/tiko/calendar.webp" alt="" loading="lazy">
+            <img src="images/tiko/stats.webp" alt="" loading="lazy">
+          </figure>
+          <figure class="web" data-i="1"><span class="wbar"><i></i><i></i><i></i><em>hitiko.online</em></span><img src="images/tiko/site.jpg" alt="" loading="lazy"></figure>
+          <figure class="icon" data-i="2"><img src="images/metodo-zac-app-icon.jpg" alt=""></figure>
+          <figure class="web" data-i="3"><span class="wbar"><i></i><i></i><i></i><em>metodozac.com</em></span><img src="images/metodozac-site.jpg" alt=""></figure>
+          <figure class="icon vd" data-i="4"><img src="images/vibedesk-icon.png" alt=""></figure>
         </div>
-        <div class="pcap"><span id="pvUrl">apps.apple.com · Metodo ZAC</span><span id="pvIdx">1 / 3</span></div>
+        <div class="pcap"><span id="pvUrl">Tiko · iPhone app</span><span id="pvIdx">1 / 5</span></div>
       </div>
     </div>
   </div>
@@ -538,7 +567,7 @@ a.cell:hover .ar{transform:translate(2px,-2px);color:var(--text)}
       <p>Computer Science at Federico II, building in public since October 2025.</p>
     </div>
     <div class="grid log">
-      <div class="cell rv"><time>Oct 2025 — now</time><b>Indie hacker</b><p>Building in public. Shipped the Metodo ZAC app and site, ten Codex skills and two Grok bots.</p></div>
+      <div class="cell rv"><time>Oct 2025 — now</time><b>Indie hacker</b><p>I built Tiko for iPhone and its interactive website. I also shipped Metodo ZAC, ten Codex skills and two Grok bots.</p></div>
       <div class="cell rv"><time>2024</time><b>Apple Foundation</b><p>Experience at the Apple Foundation program.</p></div>
       <div class="cell rv"><time>2023 — now</time><b>Computer Science</b><p>Università degli Studi di Napoli Federico II. Algorithms, systems, databases, software engineering.</p></div>
     </div>
@@ -629,7 +658,7 @@ a.cell:hover .ar{transform:translate(2px,-2px);color:var(--text)}
   };
   rows.forEach((r, i) => { r.addEventListener('mouseenter', () => { touched = true; clearInterval(timer); show(i); }); r.addEventListener('focus', () => show(i)); });
   document.getElementById('plist').addEventListener('mouseleave', () => { touched = false; start(); });
-  const start = () => { clearInterval(timer); if (!reduce && matchMedia('(min-width: 761px)').matches) timer = setInterval(() => { if (!touched) show((cur + 1) % rows.length); }, 3200); };
+  const start = () => { clearInterval(timer); if (!reduce && matchMedia('(min-width: 761px)').matches) timer = setInterval(() => { if (!touched && !document.querySelector('.prow:focus')) show((cur + 1) % rows.length); }, 3200); };
   new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : clearInterval(timer))).observe(document.getElementById('work'));
 
   // X strip: arrows, progress bar, edge fade
@@ -690,7 +719,7 @@ a.cell:hover .ar{transform:translate(2px,-2px);color:var(--text)}
   <!-- Vercel Web Analytics -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    if (!/^(localhost|127\\.0\\.0\\.1|::1)$/.test(window.location.hostname)) {
+    if (!/^(localhost|127\.0\.0\.1|::1)$/.test(window.location.hostname)) {
       var analyticsScript = document.createElement('script');
       analyticsScript.defer = true;
       analyticsScript.src = '/_vercel/insights/script.js';

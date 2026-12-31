@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiko for iPhone — Francesco Mistero</title>
+<meta name="description" content="Explore five screens from Tiko, Francesco Mistero’s iPhone app for tracking subscriptions, renewals and savings.">
+<link rel="canonical" href="https://www.kappaemme.dev/tiko/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.kappaemme.dev/tiko/">
+<meta property="og:title" content="Tiko for iPhone — Francesco Mistero">
+<meta property="og:description" content="See what renews next, how prices change and what you could save.">
+<meta property="og:image" content="https://www.kappaemme.dev/images/og/tiko.jpg">
+<meta property="og:image:alt" content="Tiko on iPhone showing upcoming subscription renewals">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/tiko/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{color-scheme:dark;--aqua:#65eceb;--line:#282d2e;--dim:#a1abad;--mono:'Geist Mono',monospace}
+body{background:#000;color:#f5f8f8;font:400 16px/1.5 Geist,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--aqua)}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:5px}
+header,main,footer{width:min(1120px,90%);margin:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;font:400 12px/1.6 var(--mono);gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding:24px 0}
+header a:last-child{color:var(--aqua)}
+main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:center;column-gap:8%;padding:44px 0}
+.intro{align-self:end}
+h1{font-size:clamp(54px,6vw,88px);line-height:1;font-weight:500;letter-spacing:-.05em;display:flex;align-items:center;gap:20px}
+h1 img{width:.9em;height:.9em;border-radius:22%}
+p{color:#c3cacc;font-size:clamp(16px,1.5vw,20px);max-width:42ch;margin:22px 0 32px;text-wrap:pretty}
+.tour{align-self:start;border-block-start:1px solid var(--line)}
+label{display:flex;align-items:center;gap:16px;border-block-end:1px solid var(--line);padding:16px 3px;color:var(--dim);cursor:pointer}
+label:hover{color:white}
+input{position:absolute;opacity:0;width:1px;height:1px}
+label:has(:focus-visible){outline:2px solid var(--aqua);outline-offset:2px}
+label:has(:checked){color:var(--aqua)}
+label:has(:checked)::after{content:"→";margin-left:auto}
+.num,small{font:400 12px/1.5 var(--mono)}
+small{display:block;color:var(--dim);margin-top:24px}
+.stage{grid-area:1/2/3/3;display:grid;place-items:center;position:relative;overflow:hidden;isolation:isolate;padding:36px 0;background:linear-gradient(165deg,#dafcfa,#5ce2e6)}
+.stage::before,.stage::after{content:"";position:absolute;z-index:-1;inset:67% -90% -60% -30%;background:#20ced6;border-radius:50%;transform:rotate(15deg)}
+.stage::after{background:#01b5c3;inset:74% -75% -80% -20%;transform:rotate(-18deg)}
+.stage img{display:none;width:min(66%,clamp(246px,31vh,340px));height:auto;aspect-ratio:1320/2868;border-radius:17% / 8%;border:6px solid #080a0b;box-shadow:0 0 0 2px #838487,0 0 0 3px #111,0 22px 36px #00565e4d}
+main:has(#home:checked) .home,main:has(#calendar:checked) .calendar,main:has(#stats:checked) .stats,main:has(#savings:checked) .savings,main:has(#detail:checked) .detail{display:block}
+footer{padding:24px 0;border-top:1px solid var(--line);color:var(--dim)}
+@media(max-width:760px){
+  header,footer{padding:18px 0;font-size:11px}
+  main{display:flex;flex-direction:column;padding:24px 0}
+  .intro,.tour{align-self:stretch}
+  h1{font-size:44px;gap:12px}
+  p{margin:12px 0 18px;font-size:15px;max-width:none}
+  .tour{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(7px,3vw,16px);border:0}
+  .num,label:has(:checked)::after{display:none}
+  label{font-size:clamp(12px,3.7vw,15px);padding:12px 0;border:0}
+  label:has(:checked){box-shadow:inset 0 -2px var(--aqua)}
+  .stage{margin:14px 0 0;padding:24px 0}
+  .stage img{width:clamp(162px,23svh,242px);border-width:4px}
+  small{text-align:center;width:100%;margin-top:12px;font-size:10px}
+}
+</style>
+</head>
+<body>
+<header><a href="../#work">← All projects</a><a href="https://hitiko.online/en/">Try the web demo ↗</a></header>
+<main>
+  <div class="intro">
+    <h1><img src="../images/tiko/icon.png" alt="">Tiko</h1>
+    <p>Tiko tracks my subscriptions on iPhone. I can check the next renewal or see what I’d save by cancelling a few services.</p>
+  </div>
+  <div class="tour" role="radiogroup" aria-label="Choose an iPhone screen">
+    <label><input type="radio" name="screen" id="home" checked><span class="num">01</span>Home</label>
+    <label><input type="radio" name="screen" id="calendar"><span class="num">02</span>Calendar</label>
+    <label><input type="radio" name="screen" id="stats"><span class="num">03</span>Spending</label>
+    <label><input type="radio" name="screen" id="savings"><span class="num">04</span>Savings</label>
+    <label><input type="radio" name="screen" id="detail"><span class="num">05</span>Prices</label>
+    <small>iPhone · SwiftUI / SwiftData · Sample data</small>
+  </div>
+  <div class="stage" aria-live="polite">
+    <img class="home" src="../images/tiko/home.webp" alt="Home shows the monthly total and the next payments in order.">
+    <img class="calendar" src="../images/tiko/calendar.webp" alt="January calendar with service icons marking renewal dates.">
+    <img class="stats" src="../images/tiko/stats.webp" alt="Monthly spending chart with larger bubbles for more expensive subscriptions.">
+    <img class="savings" src="../images/tiko/savings.webp" alt="Removing two subscriptions from the calculation would save €79.99 a month.">
+    <img class="detail" src="../images/tiko/detail.webp" alt="Subscription details with the next payment date and a history of price increases.">
+  </div>
+</main>
+<footer><a href="../">Francesco Mistero</a><a href="https://hitiko.online/" hreflang="it" lang="it">Sito in italiano ↗</a></footer>
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    if (!/^(localhost|127\.0\.0\.1|::1)$/.test(window.location.hostname)) {
+      var analyticsScript = document.createElement('script');
+      analyticsScript.defer = true;
+      analyticsScript.src = '/_vercel/insights/script.js';
+      document.head.appendChild(analyticsScript);
+    }
+  </script>
+</body>
+</html>

@@ -2,9 +2,16 @@
 
 Sito personale di **Francesco Mistero** (Kappaemme), studente di Computer Science. Una sola pagina in stile nero minimal (ispirato a X e SpaceX): fondo `#000`, linee sottili, tipografia Geist e Geist Mono, etichette `~/section` e caret blu.
 
+## Tiko per iPhone
+
+[Tour dell’app](https://www.kappaemme.dev/tiko/) · [Sito e demo interattiva](https://hitiko.online/)
+
+[![Tiko sul web con la demo per iPhone](images/tiko/site.jpg)](https://hitiko.online/)
+
 ## Pagine e file
 
 - `index.html` — l'unica pagina del sito. Contiene le sezioni Work (con anteprima al passaggio del mouse), On X (card trascinabili), Codex skills, Grok bots, Stack, Log e Contact. Lo stile è inline.
+- `tiko/index.html` — galleria di cinque schermate dell’app con dati di esempio e collegamento al sito. Le immagini sono in `images/tiko/`.
 - `coffee/index.html` — pagina di supporto con donazione tramite Stripe, nello stesso stile.
 - `images/` — contiene:
   - foto e icone dei prodotti;
@@ -17,7 +24,7 @@ Sito personale di **Francesco Mistero** (Kappaemme), studente di Computer Scienc
 
 Il sito è statico, senza framework o build. I percorsi locali sono relativi.
 
-Entrambe le pagine includono i tag Open Graph e Twitter e lo snippet Vercel Web Analytics. Il link Stripe è `https://buy.stripe.com/bJedR96H14WF5xmezS57W03`.
+Le pagine includono i tag Open Graph e Twitter e lo snippet Vercel Web Analytics. Il link Stripe è `https://buy.stripe.com/bJedR96H14WF5xmezS57W03`.
 
 ## Anteprima locale
 
