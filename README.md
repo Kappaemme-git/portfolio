@@ -1,16 +1,16 @@
 # Kappaemme — Portfolio
 
-Sito personale di **Francesco Mistero** (Kappaemme), studente di Computer Science. Una sola pagina in stile nero minimal (ispirato a X e SpaceX): fondo `#000`, linee sottili, tipografia Geist e Geist Mono, etichette `~/section` e caret blu.
+Sito personale di **Francesco Mistero** (Kappaemme), studente di Computer Science. Portfolio in stile nero minimal (ispirato a X e SpaceX): fondo `#000`, linee sottili, tipografia Geist e Geist Mono, etichette `~/section` e caret blu.
 
-## Tiko per iPhone
+## [Tiko](https://www.kappaemme.dev/tiko/)
 
-[Tour dell’app](https://www.kappaemme.dev/tiko/) · [Sito e demo interattiva](https://hitiko.online/)
+Il progetto riunisce le cinque schermate per iPhone e il sito [hitiko.online](https://hitiko.online/).
 
-[![Tiko sul web con la demo per iPhone](images/tiko/site.jpg)](https://hitiko.online/)
+[![Homepage di Tiko con la spesa mensile e i prossimi rinnovi](images/tiko/site.jpg)](https://hitiko.online/)
 
 ## Pagine e file
 
-- `index.html` — l'unica pagina del sito. Contiene le sezioni Work (con anteprima al passaggio del mouse), On X (card trascinabili), Codex skills, Grok bots, Stack, Log e Contact. Lo stile è inline.
+- `index.html` — pagina principale del sito. Contiene le sezioni Work (con anteprima al passaggio del mouse), On X (card trascinabili), Codex skills, Grok bots, Stack, Log e Contact. Lo stile è inline.
 - `tiko/index.html` — galleria di cinque schermate dell’app con dati di esempio e collegamento al sito. Le immagini sono in `images/tiko/`.
 - `coffee/index.html` — pagina di supporto con donazione tramite Stripe, nello stesso stile.
 - `images/` — contiene:

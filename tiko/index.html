@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tiko for iPhone — Francesco Mistero</title>
-<meta name="description" content="Explore five screens from Tiko, Francesco Mistero’s iPhone app for tracking subscriptions, renewals and savings.">
+<title>Tiko — Francesco Mistero</title>
+<meta name="description" content="Explore Tiko, a subscription tracker for iPhone, and its interactive website at hitiko.online.">
 <link rel="canonical" href="https://www.kappaemme.dev/tiko/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.kappaemme.dev/tiko/">
-<meta property="og:title" content="Tiko for iPhone — Francesco Mistero">
+<meta property="og:title" content="Tiko — Francesco Mistero">
 <meta property="og:description" content="See what renews next, how prices change and what you could save.">
 <meta property="og:image" content="https://www.kappaemme.dev/images/og/tiko.jpg">
 <meta property="og:image:alt" content="Tiko on iPhone showing upcoming subscription renewals">
@@ -28,12 +28,16 @@ a:hover{color:var(--aqua)}
 header,main,footer{width:min(1120px,90%);margin:auto}
 header,footer{display:flex;justify-content:space-between;align-items:center;font:400 12px/1.6 var(--mono);gap:12px;flex-wrap:wrap}
 header{border-bottom:1px solid var(--line);padding:24px 0}
-header a:last-child{color:var(--aqua)}
+header span{color:var(--dim)}
 main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:center;column-gap:8%;padding:44px 0}
 .intro{align-self:end}
 h1{font-size:clamp(54px,6vw,88px);line-height:1;font-weight:500;letter-spacing:-.05em;display:flex;align-items:center;gap:20px}
 h1 img{width:.9em;height:.9em;border-radius:22%}
-p{color:#c3cacc;font-size:clamp(16px,1.5vw,20px);max-width:42ch;margin:22px 0 32px;text-wrap:pretty}
+p{color:#c3cacc;font-size:clamp(16px,1.5vw,20px);max-width:42ch;margin:22px 0;text-wrap:pretty}
+.site{display:flex;align-items:center;gap:18px;padding:0 3px 22px 0;color:var(--aqua);font:500 16px/1.5 var(--mono)}
+.site img{display:block;width:28%;height:auto}
+.site span{margin-left:auto;font-size:22px;line-height:1}
+.site:hover,.site:focus-visible{color:white}
 .tour{align-self:start;border-block-start:1px solid var(--line)}
 label{display:flex;align-items:center;gap:16px;border-block-end:1px solid var(--line);padding:16px 3px;color:var(--dim);cursor:pointer}
 label:hover{color:white}
@@ -55,6 +59,8 @@ footer{padding:24px 0;border-top:1px solid var(--line);color:var(--dim)}
   .intro,.tour{align-self:stretch}
   h1{font-size:44px;gap:12px}
   p{margin:12px 0 18px;font-size:15px;max-width:none}
+  .site{font-size:14px;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .site img{width:min(28%,110px)}
   .tour{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(7px,3vw,16px);border:0}
   .num,label:has(:checked)::after{display:none}
   label{font-size:clamp(12px,3.7vw,15px);padding:12px 0;border:0}
@@ -66,11 +72,14 @@ footer{padding:24px 0;border-top:1px solid var(--line);color:var(--dim)}
 </style>
 </head>
 <body>
-<header><a href="../#work">← All projects</a><a href="https://hitiko.online/en/">Try the web demo ↗</a></header>
+<header><a href="../#work">← All projects</a><span>iOS + Web</span></header>
 <main>
   <div class="intro">
     <h1><img src="../images/tiko/icon.png" alt="">Tiko</h1>
-    <p>Tiko tracks my subscriptions on iPhone. I can check the next renewal or see what I’d save by cancelling a few services.</p>
+    <p>Tiko shows what renews next and how much you could save. I built it for iPhone and brought the calendar and savings calculator to the web.</p>
+    <a class="site" href="https://hitiko.online/">
+      <img src="../images/tiko/site.jpg" width="1600" height="980" alt="">hitiko.online <span aria-hidden="true">↗</span>
+    </a>
   </div>
   <div class="tour" role="radiogroup" aria-label="Choose an iPhone screen">
     <label><input type="radio" name="screen" id="home" checked><span class="num">01</span>Home</label>
@@ -78,7 +87,7 @@ footer{padding:24px 0;border-top:1px solid var(--line);color:var(--dim)}
     <label><input type="radio" name="screen" id="stats"><span class="num">03</span>Spending</label>
     <label><input type="radio" name="screen" id="savings"><span class="num">04</span>Savings</label>
     <label><input type="radio" name="screen" id="detail"><span class="num">05</span>Prices</label>
-    <small>iPhone · SwiftUI / SwiftData · Sample data</small>
+    <small>iPhone · Sample data</small>
   </div>
   <div class="stage" aria-live="polite">
     <img class="home" src="../images/tiko/home.webp" alt="Home shows the monthly total and the next payments in order.">
@@ -88,7 +97,7 @@ footer{padding:24px 0;border-top:1px solid var(--line);color:var(--dim)}
     <img class="detail" src="../images/tiko/detail.webp" alt="Subscription details with the next payment date and a history of price increases.">
   </div>
 </main>
-<footer><a href="../">Francesco Mistero</a><a href="https://hitiko.online/" hreflang="it" lang="it">Sito in italiano ↗</a></footer>
+<footer><a href="../">Francesco Mistero</a><span>SwiftUI / SwiftData</span></footer>
   <!-- Vercel Web Analytics -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
